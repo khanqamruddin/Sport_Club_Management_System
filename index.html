@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apex Athletics (Sport Club Management System) — Athletic club operations, specialist coaches, sports facilities, training batches, and tournaments." />
+  <title>Apex Athletics | Sport Club Management System</title>
+  <link rel="icon" type="image/jpeg" href="/images/club-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="global-error-banner" class="global-error-banner hidden" role="alert">
+    <span id="global-error-text">An unexpected application error occurred.</span>
+    <button id="global-error-reload" class="btn btn-sm btn-outline" type="button">Reload</button>
+  </div>
+
+  <div id="app">
+    <!-- ==================== LANDING VIEW ==================== -->
+    <section id="landing-view" class="view">
+      <header class="landing-header">
+        <div class="spectrum-bar" aria-hidden="true"></div>
+        <div class="container header-inner">
+          <button class="brand interactive-logo" type="button" title="Click to cycle sport crest">
+            <span class="brand-mark logo-crest" data-logo-slot aria-hidden="true"></span>
+            <span class="brand-meta">
+              <span class="brand-text">Apex Athletics</span>
+              <span class="brand-emblem-tag" data-logo-label>Sport Club</span>
+            </span>
+          </button>
+
+          <nav id="landing-nav" class="landing-nav" aria-label="Primary Navigation">
+            <a href="#about">About Club</a>
+            <a href="#facilities">Different Sports</a>
+            <a href="#club-live">Coach Specialists</a>
+            <a href="#features">Club Services</a>
+          </nav>
+
+          <div class="header-actions">
+            <button id="mobile-nav-btn" class="btn btn-outline btn-sm mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="landing-nav" aria-label="Toggle navigation menu">
+              Menu
+            </button>
+            <button id="landing-login-btn" class="btn btn-navy btn-shine" type="button">
+              <span>Login</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H15M10 17L15 12M15 12L10 7M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+          <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+          <div class="container hero-grid">
+            <div class="hero-copy hero-animate">
+              <div class="hero-badges-row">
+                <span class="eyebrow">Welcome to Khan Athletic &amp; Sports Club</span>
+                <span class="season-active-badge"><span class="live-pulse-dot"></span> Season 2026–2027 Active</span>
+              </div>
+              <h1>Train Stronger Across Every Sport with Expert Coaches &amp; Modern Facilities</h1>
+              <p class="lead">
+                <strong>Sport_Club_Management_System</strong> brings athletes, specialist coaches, indoor &amp; outdoor
+                arenas, structured training batches, and seasonal tournaments together—making every day at the club
+                organized, motivating, and effortless.
+              </p>
+              <div class="hero-cta">
+                <button id="hero-login-btn" class="btn btn-navy btn-lg btn-shine" type="button">
+                  Login to Portal
+                </button>
+                <a href="#facilities" class="btn btn-orange btn-lg">Explore Our Sports</a>
+              </div>
+              <div class="hero-stats">
+                <div class="stat-pill">
+                  <strong>5+ Sports</strong>
+                  <span>Tennis, Aquatics, Hoops &amp; Turf</span>
+                </div>
+                <div class="stat-pill">
+                  <strong>Specialist Coaches</strong>
+                  <span>Certified Training Mentors</span>
+                </div>
+                <div class="stat-pill">
+                  <strong>05:30 AM – 10 PM</strong>
+                  <span>Daily Courts, Pool &amp; Arenas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-preview hero-animate-delay" aria-label="Club Highlights">
+              <div class="preview-card">
+                <div class="preview-banner">
+                  <img src="/images/club-hero.jpg" alt="Modern illuminated multi-sport athletic complex" decoding="async" />
+                  <div class="preview-banner-overlay">
+                    <span class="badge badge-success"><span class="live-pulse-dot"></span> Club Highlights</span>
+                    <span class="preview-tag">Multi-Sport Complex</span>
+                  </div>
+                </div>
+                <h3>Everything Your Sports Club Needs</h3>
+                <p class="preview-sub">Specialist coaching batches, championship-grade venues, and seasonal tournaments.</p>
+
+                <div class="preview-metrics">
+                  <div class="mini-kpi">
+                    <span class="mini-label">Racket Sports</span>
+                    <strong class="mini-val">Tennis &middot; Badminton</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span class="mini-label">Aquatics</span>
+                    <strong class="mini-val">8-Lane Olympic Pool</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span class="mini-label">Team Arenas</span>
+                    <strong class="mini-val">Basketball &middot; Football</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span class="mini-label">Coaching</span>
+                    <strong class="mini-val">Specialist Mentors</strong>
+                  </div>
+                </div>
+
+                <div class="preview-list">
+                  <div class="preview-row">
+                    <span>Tennis &middot; Coach Kabir Mehta</span>
+                    <span class="status-dot active">11 Yrs Exp</span>
+                  </div>
+                  <div class="preview-row">
+                    <span>Swimming &middot; Coach Ananya Iyer</span>
+                    <span class="status-dot info">8 Yrs Exp</span>
+                  </div>
+                  <div class="preview-row">
+                    <span>Basketball &middot; Coach Marcus D&rsquo;Souza</span>
+                    <span class="status-dot warn">14 Yrs Exp</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="section section-alt">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">About the System</span>
+              <h2>What is Sport_Club_Management_System?</h2>
+              <p>
+                <strong>Sport_Club_Management_System</strong> is designed to streamline everyday life at an athletic club.
+                Instead of paper registers and missed schedules, members, coaches, and club administrators stay aligned on
+                memberships, training batches, court bookings, sports gear, and club championships.
+              </p>
+            </div>
+
+            <div class="about-grid">
+              <article class="info-card">
+                <h3>Seamless Member Experience</h3>
+                <p>
+                  From initial registration to flexible Monthly, Quarterly, and Annual Pro plans, members enjoy quick
+                  onboarding, clear renewal dates, and transparent fee receipts.
+                </p>
+              </article>
+              <article class="info-card">
+                <h3>Guided Coaching &amp; Progression</h3>
+                <p>
+                  Athletes train in structured batches led by dedicated sport specialists, with organized session
+                  timetables, daily attendance check-ins, and consistent performance feedback.
+                </p>
+              </article>
+              <article class="info-card">
+                <h3>Modern Arenas &amp; Competitions</h3>
+                <p>
+                  Every court, Olympic pool lane, and turf ground runs on scheduled hours with match-ready equipment and
+                  year-round inter-club tournaments.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Club Services</span>
+              <h2>How Our Club Supports Every Athlete</h2>
+              <p>Click Login in the upper-right corner to enter the club management portal.</p>
+            </div>
+
+            <div class="features-grid">
+              <div class="feature-card">
+                <div class="feature-icon">01</div>
+                <h3>Athlete &amp; Staff Coordination</h3>
+                <p>Dedicated member profiles, front-desk support staff, and specialized coaching personnel across every discipline.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">02</div>
+                <h3>Flexible Membership Plans</h3>
+                <p>Choose Monthly Starter, Quarterly Athlete, or Annual Pro plans tailored to recreational or competitive goals.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">03</div>
+                <h3>Transparent Fee Receipts</h3>
+                <p>Easy payments via UPI, Card, NetBanking, or Cash with instant official club fee receipts.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">04</div>
+                <h3>Dedicated Courts &amp; Gear</h3>
+                <p>Scheduled access to floodlit courts, indoor maple floors, and well-maintained club sports equipment.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">05</div>
+                <h3>Daily Coaching Sessions</h3>
+                <p>Morning and evening training batches led by certified specialists with punctual attendance tracking.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">06</div>
+                <h3>Tournaments &amp; Championships</h3>
+                <p>Seasonal opens, 5v5 futsal cups, and aquatic time trials that give club athletes real competitive exposure.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="facilities" class="section section-alt">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Multi-Sport Ready</span>
+              <h2>Supported Disciplines &amp; Venues</h2>
+              <p>Explore our championship-grade courts, aquatic center, and turf arenas managed inside the portal.</p>
+            </div>
+
+            <div class="sports-gallery">
+              <article class="sport-photo-card">
+                <div class="sport-photo-wrap">
+                  <img src="/images/tennis.jpg" alt="Floodlit championship tennis court action" loading="lazy" decoding="async" />
+                  <span class="sport-photo-badge">Outdoor &middot; Racket</span>
+                </div>
+                <div class="sport-photo-body">
+                  <h3>Tennis</h3>
+                  <p>Center Tennis Court A &middot; Singles &amp; doubles hard-court coaching</p>
+                </div>
+              </article>
+
+              <article class="sport-photo-card">
+                <div class="sport-photo-wrap">
+                  <img src="/images/swimming.jpg" alt="Olympic swimming pool freestyle athlete" loading="lazy" decoding="async" />
+                  <span class="sport-photo-badge">Indoor &middot; Aquatics</span>
+                </div>
+                <div class="sport-photo-body">
+                  <h3>Swimming</h3>
+                  <p>Olympic Aquatic Pool &middot; 8-lane competitive lap &amp; endurance training</p>
+                </div>
+              </article>
+
+              <article class="sport-photo-card">
+                <div class="sport-photo-wrap">
+                  <img src="/images/basketball.jpg" alt="Indoor maple wood basketball arena action" loading="lazy" decoding="async" />
+                  <span class="sport-photo-badge">Indoor &middot; Team</span>
+                </div>
+                <div class="sport-photo-body">
+                  <h3>Basketball</h3>
+                  <p>Indoor Basketball Arena &middot; Full-court drills &amp; tactical play</p>
+                </div>
+              </article>
+
+              <article class="sport-photo-card">
+                <div class="sport-photo-wrap">
+                  <img src="/images/football.jpg" alt="FIFA-grade evening floodlit football turf pitch" loading="lazy" decoding="async" />
+                  <span class="sport-photo-badge">Outdoor &middot; Team</span>
+                </div>
+                <div class="sport-photo-body">
+                  <h3>Football</h3>
+                  <p>North Turf Ground &middot; 5v5 &amp; 11v11 turf conditioning and match play</p>
+                </div>
+              </article>
+
+              <article class="sport-photo-card">
+                <div class="sport-photo-wrap">
+                  <img src="/images/badminton.jpg" alt="Indoor badminton player smashing shuttlecock" loading="lazy" decoding="async" />
+                  <span class="sport-photo-badge">Indoor &middot; Racket</span>
+                </div>
+                <div class="sport-photo-body">
+                  <h3>Badminton</h3>
+                  <p>Indoor Racket Courts &middot; Footwork, smash mechanics &amp; match practice</p>
+                </div>
+              </article>
+
+              <article class="sport-photo-card">
+                <div class="sport-photo-wrap">
+                  <img src="/images/club-hero.jpg" alt="Multi-sport athletic complex at dusk" loading="lazy" decoding="async" />
+                  <span class="sport-photo-badge">All-Sport Complex</span>
+                </div>
+                <div class="sport-photo-body">
+                  <h3>Multi-Sport Arena</h3>
+                  <p>Floodlit outdoor courts, indoor arenas, aquatic lanes &amp; tournament grounds open daily</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="club-live" class="section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Coach Specialists &amp; Plans</span>
+              <h2>Meet Our Specialist Coaches, Plans &amp; Tournaments</h2>
+              <p id="public-club-meta">Khan Athletic &amp; Sports Club &middot; Daily 05:30 AM – 10:00 PM &middot; Plot 42, Sports Complex Avenue</p>
+            </div>
+
+            <div id="public-live-error" class="alert-error hidden" role="alert"></div>
+
+            <div class="live-two-col">
+              <div>
+                <h3 class="sub-section-title">Sport Coach Specialists</h3>
+                <div id="public-coaches-grid" class="coaches-grid"></div>
+              </div>
+              <div>
+                <h3 class="sub-section-title">Membership Plans</h3>
+                <div id="public-plans-grid" class="plans-stack"></div>
+              </div>
+            </div>
+
+            <div class="live-tournaments-wrap">
+              <h3 class="sub-section-title">Upcoming Club Tournaments</h3>
+              <div id="public-tournaments-grid" class="tournaments-public-grid"></div>
+            </div>
+
+            <div class="club-rules-box">
+              <div>
+                <h3>Club House Rules &amp; Member Guidelines</h3>
+                <p class="muted-note">Standard ground &amp; court etiquette enforced by Administration</p>
+              </div>
+              <ul class="club-rules-list">
+                <li><strong>Non-Marking Footwear:</strong> Clean non-marking court shoes are mandatory on Indoor Basketball &amp; Badminton floors.</li>
+                <li><strong>4-Hour Cancellation Window:</strong> Training session and court cancellations must be reported at the front desk at least 4 hours prior.</li>
+                <li><strong>Equipment Desk Return:</strong> Club rackets, balls, and agility kits must be checked back in within 15 minutes after session end.</li>
+                <li><strong>On-Time Check-In:</strong> Athletes arriving more than 10 minutes after session start are marked <em>Late</em> on the coach roll call.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="workflow" class="section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Join the Club</span>
+              <h2>How to Get Started at the Club</h2>
+            </div>
+            <div class="steps-row">
+              <div class="step-box">
+                <span class="step-num">Step 1</span>
+                <h3>Pick Your Sport &amp; Coach</h3>
+                <p>Explore Tennis, Swimming, Basketball, Football, or Badminton batches guided by our coach specialists.</p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">Step 2</span>
+                <h3>Select a Membership Plan</h3>
+                <p>Choose Monthly Starter, Quarterly Athlete, or Annual Pro access that fits your training routine.</p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">Step 3</span>
+                <h3>Access the Club Portal</h3>
+                <p>Click Login in the upper-right corner to manage club schedules, training sessions, and events.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="landing-footer">
+        <div class="container footer-inner">
+          <p id="public-footer-copy">&copy; 2026 Khan Athletic &amp; Sports Club (Apex Athletics) &middot; Plot 42, Sports Complex Avenue &middot; +91 98110 01100</p>
+          <button class="footer-link-btn" id="footer-login-btn" type="button">Administration Login &rarr;</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== LOGIN VIEW ==================== -->
+    <section id="login-view" class="view hidden">
+      <div class="login-layout">
+        <aside class="login-aside">
+          <div class="login-aside-body">
+            <div class="hero-badges-row">
+              <span class="eyebrow eyebrow-light">Sport_Club_Management_System</span>
+              <span class="season-active-badge"><span class="live-pulse-dot"></span> Season 2026–2027</span>
+            </div>
+            <h2>Club Administration &amp; Operations Portal</h2>
+            <p>
+              Sign in to manage club members, staff, specialist coaches, sports facilities, training sessions,
+              attendance roll calls, fee receipts, equipment inventory, and tournament brackets.
+            </p>
+            <div class="login-bands-preview" aria-hidden="true">
+              <span class="login-band-pill band-yellow">Dashboard</span>
+              <span class="login-band-pill band-pink">People</span>
+              <span class="login-band-pill band-green">Programs</span>
+              <span class="login-band-pill band-blue">Operations</span>
+              <span class="login-band-pill band-purple">Finance &amp; Cups</span>
+              <span class="login-band-pill band-peach">Schema</span>
+            </div>
+            <ul class="aside-list">
+              <li>Protected Administration session access</li>
+              <li>Real-time inline status updates &amp; CSV data export</li>
+              <li>Printable official receipts &amp; one-click roll call</li>
+            </ul>
+          </div>
+          <div class="login-aside-foot">
+            <span>Administration: Qamruddin Khan</span>
+            <span id="login-mode-label">Mode: Seed / Backend</span>
+          </div>
+        </aside>
+
+        <main class="login-main">
+          <div class="login-card">
+            <div class="spectrum-bar login-card-spectrum" aria-hidden="true"></div>
+            <div class="login-card-header">
+              <button class="brand interactive-logo login-logo" type="button" title="Click to cycle sport crest">
+                <span class="brand-mark logo-crest" data-logo-slot aria-hidden="true"></span>
+                <span class="brand-meta">
+                  <span class="brand-text">Apex Athletics</span>
+                  <span class="brand-emblem-tag" data-logo-label>Sport Club</span>
+                </span>
+              </button>
+              <h1>Administration Login</h1>
+              <p>Authorized Admin access only to open the Dashboard.</p>
+            </div>
+
+            <form id="login-form" novalidate>
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  placeholder="admin@sportclub.com"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="password-wrap">
+                  <input
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button id="toggle-password-btn" type="button" class="toggle-pass-btn" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-meta">
+                <label class="checkbox-label">
+                  <input id="remember-me" type="checkbox" checked />
+                  <span>Keep me signed in</span>
+                </label>
+              </div>
+
+              <div id="login-error" class="alert-error hidden" role="alert"></div>
+
+              <button id="login-submit-btn" class="btn btn-navy btn-block btn-lg btn-shine" type="submit">
+                Sign In to Dashboard
+              </button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <section id="dashboard-view" class="view hidden">
+      <div class="dash-shell">
+        <aside class="dash-sidebar">
+          <div class="sidebar-crest-card">
+            <button class="dash-brand interactive-logo" type="button" title="Click to cycle sport crest">
+              <span class="brand-mark logo-crest sidebar-logo-box" data-logo-slot aria-hidden="true"></span>
+              <span class="sidebar-brand-title">APEX ATHLETICS</span>
+              <span class="brand-emblem-tag" data-logo-label>Sport Club</span>
+            </button>
+            <div class="sidebar-version">SCMS v2.0.0</div>
+            <div class="sidebar-quota">
+              <span>MEMBERS</span>
+              <strong id="sidebar-member-quota">0 / 100</strong>
+            </div>
+            <div class="sidebar-expiry">Season 2026–2027 Active</div>
+          </div>
+
+          <nav id="dash-nav" class="dash-nav" aria-label="Dashboard Sections"></nav>
+
+          <div class="dash-user-panel">
+            <div class="user-avatar" id="sidebar-avatar">QK</div>
+            <div class="user-info">
+              <strong id="sidebar-user-name">Qamruddin Khan</strong>
+              <span id="sidebar-user-role">Administration</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="dash-content-wrap">
+          <header class="dash-topbar">
+            <div class="topbar-left">
+              <div class="topbar-title-row">
+                <h1 id="dash-page-title">ADMINISTRATION OVERVIEW</h1>
+                <span id="dash-table-pill" class="badge badge-emerald hidden">TABLE</span>
+                <span id="dash-mode-badge" class="seed-pill hidden">Seed Mode (Local Demo)</span>
+              </div>
+              <p id="dash-page-subtitle">Unified control across all club operations</p>
+            </div>
+
+            <div class="topbar-season-box" aria-label="Active Season">
+              <span class="season-label">SEASON</span>
+              <div class="season-pill">
+                <strong>Season 2026–2027</strong>
+                <small>01/01/2026 to 31/12/2026</small>
+              </div>
+              <span class="season-active-badge">Active</span>
+            </div>
+
+            <div class="dash-topbar-actions">
+              <button id="reset-seed-btn" class="btn btn-outline btn-sm hidden" type="button" title="Restore sample seed data">
+                Reset Demo Data
+              </button>
+              <div class="topbar-admin-meta">
+                <strong id="topbar-user-name">Qamruddin Khan</strong>
+                <span id="topbar-user-role">Administration</span>
+              </div>
+              <button id="dash-logout-btn" class="btn btn-navy btn-sm" type="button">Logout</button>
+            </div>
+          </header>
+
+          <main class="dash-main">
+            <!-- Loading State -->
+            <div id="dash-loading-state" class="state-card hidden" role="status" aria-live="polite">
+              <div class="loading-spinner" aria-hidden="true"></div>
+              <div>
+                <strong>Loading club data...</strong>
+                <p class="muted-note">Fetching records and operational metrics.</p>
+              </div>
+            </div>
+
+            <!-- API Error State -->
+            <div id="dash-error-state" class="state-card state-card-error hidden" role="alert">
+              <div>
+                <strong>Unable to Load Dashboard Data</strong>
+                <p id="dash-error-message" class="muted-note">Backend API is unreachable.</p>
+              </div>
+              <button id="dash-retry-btn" class="btn btn-navy btn-sm" type="button">Retry</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="tab-overview" class="dash-tab">
+              <div id="overview-kpis" class="kpi-grid"></div>
+
+              <section class="panel dash-sports-spotlight">
+                <div class="panel-head">
+                  <h2>Club Sports &amp; Programs</h2>
+                  <button class="link-btn" data-jump-table="Sport" type="button">Manage Sports &rarr;</button>
+                </div>
+                <div id="overview-sports-strip" class="dash-sports-strip"></div>
+              </section>
+
+              <div class="overview-grid">
+                <section class="panel">
+                  <div class="panel-head">
+                    <h2>Sports Program Activity</h2>
+                    <span class="badge badge-emerald">Coaches &middot; Facilities &middot; Sessions</span>
+                  </div>
+                  <div id="sport-chart" class="sport-chart"></div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <h2>Quick Administration Actions</h2>
+                  </div>
+                  <div class="quick-actions-grid">
+                    <button class="quick-action-btn" data-quick-add="Member" type="button">
+                      <strong>+ Add Member</strong>
+                      <span>Register a new athlete into Member</span>
+                    </button>
+                    <button class="quick-action-btn" data-quick-add="Payment" type="button">
+                      <strong>+ Record Payment</strong>
+                      <span>Log fee receipt in Payment</span>
+                    </button>
+                    <button class="quick-action-btn" data-quick-add="Training_Session" type="button">
+                      <strong>+ Schedule Training Session</strong>
+                      <span>Assign Sport, Coach &amp; Facility</span>
+                    </button>
+                    <button class="quick-action-btn" data-quick-add="Tournament" type="button">
+                      <strong>+ Launch Tournament</strong>
+                      <span>Create event &amp; open registrations</span>
+                    </button>
+                  </div>
+                </section>
+              </div>
+
+              <div class="overview-grid overview-grid-3">
+                <section class="panel">
+                  <div class="panel-head">
+                    <h2>Upcoming Training Sessions</h2>
+                    <button class="link-btn" data-jump-table="Training_Session" type="button">Manage &rarr;</button>
+                  </div>
+                  <div id="overview-sessions-list" class="stack-list"></div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <h2>Recent Payments</h2>
+                    <button class="link-btn" data-jump-table="Payment" type="button">Manage &rarr;</button>
+                  </div>
+                  <div id="overview-payments-list" class="stack-list"></div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head">
+                    <h2>Active Tournaments</h2>
+                    <button class="link-btn" data-jump-table="Tournament" type="button">Manage &rarr;</button>
+                  </div>
+                  <div id="overview-tournaments-list" class="stack-list"></div>
+                </section>
+              </div>
+            </div>
+
+            <!-- Dynamic Table CRUD Tab -->
+            <div id="tab-table" class="dash-tab hidden">
+              <div class="panel table-panel-card">
+                <div class="table-panel-header">
+                  <h2 id="table-list-heading">LIST OF RECORDS</h2>
+                  <div class="toolbar-actions">
+                    <button id="timetable-toggle-btn" class="btn btn-orange hidden" type="button">Weekly Timetable</button>
+                    <button id="rollcall-open-btn" class="btn btn-orange hidden" type="button">Session Roll Call</button>
+                    <button id="export-csv-btn" class="btn btn-orange" type="button">Export CSV</button>
+                    <button id="add-record-btn" class="btn btn-navy" type="button">+ Add Record</button>
+                  </div>
+                </div>
+
+                <div id="table-filter-strips" class="filter-strips"></div>
+
+                <div class="toolbar-search-row">
+                  <div class="toolbar-filters">
+                    <input id="table-search" type="search" placeholder="Search records in this table..." />
+                    <select id="table-filter-select" class="hidden" aria-label="Filter table"></select>
+                  </div>
+                  <div id="table-mini-stats" class="mini-stats-boxes"></div>
+                </div>
+
+                <div id="table-summary-bar" class="table-summary-bar"></div>
+
+                <div id="session-timetable-wrap" class="timetable-grid hidden"></div>
+
+                <div id="dynamic-table-wrap" class="table-wrap">
+                  <table class="data-table">
+                    <thead id="dynamic-table-head"></thead>
+                    <tbody id="dynamic-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Database Schema Explorer Tab -->
+            <div id="tab-schema" class="dash-tab hidden">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>14-Table Relational Database Schema</h2>
+                    <p class="muted-note">Click any table card to jump directly to its live records and CRUD controls.</p>
+                  </div>
+                </div>
+                <div id="schema-cards-grid" class="schema-grid"></div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 404 NOT FOUND VIEW ==================== -->
+    <section id="notfound-view" class="view notfound-view hidden" aria-labelledby="notfound-title">
+      <div class="notfound-card">
+        <div class="spectrum-bar login-card-spectrum" aria-hidden="true"></div>
+        <div class="notfound-brand">
+          <img src="/images/club-logo.jpg" alt="Apex Athletics Logo" class="notfound-logo" />
+          <span>Apex Athletics</span>
+        </div>
+        <div class="notfound-code">404</div>
+        <h1 id="notfound-title">Page Not Found</h1>
+        <p class="notfound-desc">
+          The page you requested (<code id="notfound-path">/unknown</code>) does not exist or may have been moved.
+        </p>
+        <div class="notfound-actions">
+          <button id="notfound-home-btn" class="btn btn-navy btn-lg btn-shine" type="button">Return to Homepage</button>
+          <button id="notfound-back-btn" class="btn btn-orange btn-lg" type="button">Go Back</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="record-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="record-modal-title">
+      <div class="modal-head">
+        <h3 id="record-modal-title">Add Record</h3>
+        <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="record-form">
+        <div id="record-form-fields" class="modal-fields-grid"></div>
+        <div id="record-form-error" class="alert-error hidden" role="alert"></div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" data-close-modal type="button">Cancel</button>
+          <button id="record-submit-btn" class="btn btn-primary" type="submit">Save Record</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirm-modal" class="modal modal-sm hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-head">
+        <h3 id="confirm-modal-title">Confirm Delete</h3>
+        <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+      </div>
+      <p id="confirm-modal-message" class="confirm-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" data-close-modal type="button">Cancel</button>
+        <button id="confirm-delete-btn" class="btn btn-danger" type="button">Delete Record</button>
+      </div>
+    </div>
+
+    <!-- Printable Fee Receipt Modal -->
+    <div id="receipt-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+      <div class="modal-head no-print">
+        <h3 id="receipt-modal-title">Official Fee Receipt</h3>
+        <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="receipt-body" class="receipt-sheet"></div>
+      <div class="modal-actions no-print">
+        <button class="btn btn-outline" data-close-modal type="button">Close</button>
+        <button id="print-receipt-btn" class="btn btn-primary" type="button">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- One-Screen Session Roll Call Modal -->
+    <div id="rollcall-modal" class="modal modal-lg hidden" role="dialog" aria-modal="true" aria-labelledby="rollcall-modal-title">
+      <div class="modal-head">
+        <h3 id="rollcall-modal-title">Training Session Roll Call</h3>
+        <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="rollcall-controls">
+        <div class="form-group">
+          <label for="rollcall-session-select">Training Session</label>
+          <select id="rollcall-session-select"></select>
+        </div>
+        <div class="form-group">
+          <label for="rollcall-date-input">Attendance Date</label>
+          <input id="rollcall-date-input" type="date" />
+        </div>
+      </div>
+      <div id="rollcall-roster" class="rollcall-roster"></div>
+      <div id="rollcall-error" class="alert-error hidden" role="alert"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" data-close-modal type="button">Cancel</button>
+        <button id="rollcall-save-btn" class="btn btn-primary" type="button">Save Roll Call</button>
+      </div>
+    </div>
+
+    <!-- Member 360 Profile Modal -->
+    <div id="member-profile-modal" class="modal modal-lg hidden" role="dialog" aria-modal="true" aria-labelledby="member-profile-title">
+      <div class="modal-head">
+        <h3 id="member-profile-title">Member Profile</h3>
+        <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="member-profile-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close-modal type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

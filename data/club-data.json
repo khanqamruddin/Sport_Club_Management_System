@@ -1,0 +1,507 @@
+{
+  "Member": [
+    {
+      "member_id": 1,
+      "name": "Aarav Sharma",
+      "age": 24,
+      "gender": "Male",
+      "phone": "9876543210",
+      "email": "aarav.sharma@example.com",
+      "address": "14 Green Park, New Delhi"
+    },
+    {
+      "member_id": 2,
+      "name": "Priya Nair",
+      "age": 21,
+      "gender": "Female",
+      "phone": "9876543211",
+      "email": "priya.nair@example.com",
+      "address": "22 Marine Drive, Kochi"
+    },
+    {
+      "member_id": 3,
+      "name": "Rohan Verma",
+      "age": 27,
+      "gender": "Male",
+      "phone": "9876543212",
+      "email": "rohan.verma@example.com",
+      "address": "88 Civil Lines, Jaipur"
+    },
+    {
+      "member_id": 4,
+      "name": "Sara Khan",
+      "age": 19,
+      "gender": "Female",
+      "phone": "9876543213",
+      "email": "sara.khan@example.com",
+      "address": "7 Bandra West, Mumbai"
+    },
+    {
+      "member_id": 5,
+      "name": "Vikram Patel",
+      "age": 29,
+      "gender": "Male",
+      "phone": "9876543214",
+      "email": "vikram.patel@example.com",
+      "address": "45 Navrangpura, Ahmedabad"
+    }
+  ],
+  "Staff": [
+    {
+      "staff_id": 1,
+      "name": "Qamruddin Khan",
+      "gender": "Male",
+      "phone": "9811001100",
+      "email": "admin@sportclub.com",
+      "role": "Administration",
+      "salary": 65000
+    },
+    {
+      "staff_id": 2,
+      "name": "Neha Kulkarni",
+      "gender": "Female",
+      "phone": "9811001102",
+      "email": "neha.k@sportclub.com",
+      "role": "Front Desk Manager",
+      "salary": 32000
+    },
+    {
+      "staff_id": 3,
+      "name": "Imran Sheikh",
+      "gender": "Male",
+      "phone": "9811001103",
+      "email": "imran.s@sportclub.com",
+      "role": "Facility Supervisor",
+      "salary": 28000
+    }
+  ],
+  "Sport": [
+    {
+      "sport_id": 1,
+      "sport_name": "Tennis",
+      "sport_type": "Racket",
+      "fees": 2500,
+      "duration": 60,
+      "description": "Singles and doubles hard-court coaching",
+      "category": "Outdoor"
+    },
+    {
+      "sport_id": 2,
+      "sport_name": "Swimming",
+      "sport_type": "Aquatics",
+      "fees": 2200,
+      "duration": 45,
+      "description": "Freestyle, butterfly, and endurance lap training",
+      "category": "Indoor"
+    },
+    {
+      "sport_id": 3,
+      "sport_name": "Basketball",
+      "sport_type": "Team",
+      "fees": 1800,
+      "duration": 90,
+      "description": "Full-court drills, shooting, and tactical play",
+      "category": "Indoor"
+    },
+    {
+      "sport_id": 4,
+      "sport_name": "Football",
+      "sport_type": "Team",
+      "fees": 2000,
+      "duration": 90,
+      "description": "5v5 and 11v11 turf conditioning and match play",
+      "category": "Outdoor"
+    },
+    {
+      "sport_id": 5,
+      "sport_name": "Badminton",
+      "sport_type": "Racket",
+      "fees": 1900,
+      "duration": 60,
+      "description": "Footwork, smash mechanics, and match practice",
+      "category": "Indoor"
+    }
+  ],
+  "Coach": [
+    {
+      "coach_id": 1,
+      "name": "Kabir Mehta",
+      "age": 36,
+      "gender": "Male",
+      "phone": "9822001101",
+      "sport_id": 1,
+      "experience": 11
+    },
+    {
+      "coach_id": 2,
+      "name": "Ananya Iyer",
+      "age": 31,
+      "gender": "Female",
+      "phone": "9822001102",
+      "sport_id": 2,
+      "experience": 8
+    },
+    {
+      "coach_id": 3,
+      "name": "Marcus D'Souza",
+      "age": 39,
+      "gender": "Male",
+      "phone": "9822001103",
+      "sport_id": 3,
+      "experience": 14
+    },
+    {
+      "coach_id": 4,
+      "name": "Farhan Ali",
+      "age": 34,
+      "gender": "Male",
+      "phone": "9822001104",
+      "sport_id": 4,
+      "experience": 9
+    }
+  ],
+  "Membership": [
+    {
+      "membership_id": 1,
+      "plan_name": "Monthly Starter",
+      "duration": 30,
+      "fees": 2000,
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "status": "Active"
+    },
+    {
+      "membership_id": 2,
+      "plan_name": "Quarterly Athlete",
+      "duration": 90,
+      "fees": 5400,
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "status": "Active"
+    },
+    {
+      "membership_id": 3,
+      "plan_name": "Annual Pro",
+      "duration": 365,
+      "fees": 18000,
+      "start_date": "2026-01-01",
+      "end_date": "2027-12-31",
+      "status": "Active"
+    }
+  ],
+  "Member_Membership": [
+    {
+      "record_id": 1,
+      "member_id": 1,
+      "membership_id": 3,
+      "joining_date": "2026-02-01",
+      "expiry_date": "2027-02-01",
+      "amount": 18000,
+      "status": "Active"
+    },
+    {
+      "record_id": 2,
+      "member_id": 2,
+      "membership_id": 2,
+      "joining_date": "2026-10-15",
+      "expiry_date": "2027-01-13",
+      "amount": 5400,
+      "status": "Active"
+    },
+    {
+      "record_id": 3,
+      "member_id": 3,
+      "membership_id": 3,
+      "joining_date": "2026-03-10",
+      "expiry_date": "2027-03-10",
+      "amount": 18000,
+      "status": "Active"
+    },
+    {
+      "record_id": 4,
+      "member_id": 4,
+      "membership_id": 1,
+      "joining_date": "2026-11-15",
+      "expiry_date": "2026-12-15",
+      "amount": 2000,
+      "status": "Pending"
+    }
+  ],
+  "Payment": [
+    {
+      "payment_id": 1,
+      "member_id": 1,
+      "amount": 18000,
+      "payment_date": "2026-02-01",
+      "payment_mode": "UPI",
+      "payment_status": "Paid",
+      "receipt_no": "RCPT-2026-001"
+    },
+    {
+      "payment_id": 2,
+      "member_id": 2,
+      "amount": 5400,
+      "payment_date": "2026-10-15",
+      "payment_mode": "Card",
+      "payment_status": "Paid",
+      "receipt_no": "RCPT-2026-002"
+    },
+    {
+      "payment_id": 3,
+      "member_id": 3,
+      "amount": 18000,
+      "payment_date": "2026-03-10",
+      "payment_mode": "NetBanking",
+      "payment_status": "Paid",
+      "receipt_no": "RCPT-2026-003"
+    },
+    {
+      "payment_id": 4,
+      "member_id": 4,
+      "amount": 2000,
+      "payment_date": "2026-12-08",
+      "payment_mode": "Cash",
+      "payment_status": "Pending",
+      "receipt_no": "RCPT-2026-004"
+    }
+  ],
+  "Facility": [
+    {
+      "facility_id": 1,
+      "facility_name": "Center Tennis Court A",
+      "location": "East Wing Complex",
+      "capacity": 4,
+      "sport_id": 1,
+      "opening_time": "06:00",
+      "closing_time": "22:00"
+    },
+    {
+      "facility_id": 2,
+      "facility_name": "Olympic Aquatic Pool",
+      "location": "Aquatics Block",
+      "capacity": 24,
+      "sport_id": 2,
+      "opening_time": "05:30",
+      "closing_time": "21:00"
+    },
+    {
+      "facility_id": 3,
+      "facility_name": "Indoor Basketball Arena",
+      "location": "Main Pavilion",
+      "capacity": 30,
+      "sport_id": 3,
+      "opening_time": "07:00",
+      "closing_time": "22:00"
+    },
+    {
+      "facility_id": 4,
+      "facility_name": "North Turf Ground",
+      "location": "North Field",
+      "capacity": 44,
+      "sport_id": 4,
+      "opening_time": "06:00",
+      "closing_time": "21:30"
+    }
+  ],
+  "Equipment": [
+    {
+      "equipment_id": 1,
+      "equipment_name": "Pro Carbon Tennis Rackets",
+      "sport_id": 1,
+      "quantity": 24,
+      "price": 6500,
+      "equipment_condition": "Good",
+      "purchase_date": "2026-01-20"
+    },
+    {
+      "equipment_id": 2,
+      "equipment_name": "Kickboards & Pull Buoys",
+      "sport_id": 2,
+      "quantity": 40,
+      "price": 950,
+      "equipment_condition": "Excellent",
+      "purchase_date": "2026-03-05"
+    },
+    {
+      "equipment_id": 3,
+      "equipment_name": "Match Basketballs (Size 7)",
+      "sport_id": 3,
+      "quantity": 30,
+      "price": 2200,
+      "equipment_condition": "Good",
+      "purchase_date": "2026-04-12"
+    },
+    {
+      "equipment_id": 4,
+      "equipment_name": "FIFA Match Footballs & Cones",
+      "sport_id": 4,
+      "quantity": 28,
+      "price": 1800,
+      "equipment_condition": "Good",
+      "purchase_date": "2026-05-18"
+    }
+  ],
+  "Training_Session": [
+    {
+      "session_id": 1,
+      "sport_id": 1,
+      "coach_id": 1,
+      "facility_id": 1,
+      "session_date": "2026-12-11",
+      "session_time": "17:00",
+      "duration": 60
+    },
+    {
+      "session_id": 2,
+      "sport_id": 2,
+      "coach_id": 2,
+      "facility_id": 2,
+      "session_date": "2026-12-11",
+      "session_time": "18:30",
+      "duration": 45
+    },
+    {
+      "session_id": 3,
+      "sport_id": 3,
+      "coach_id": 3,
+      "facility_id": 3,
+      "session_date": "2026-12-12",
+      "session_time": "19:00",
+      "duration": 90
+    },
+    {
+      "session_id": 4,
+      "sport_id": 4,
+      "coach_id": 4,
+      "facility_id": 4,
+      "session_date": "2026-12-13",
+      "session_time": "07:00",
+      "duration": 90
+    }
+  ],
+  "Session_Enrollment": [
+    {
+      "enrollment_id": 1,
+      "member_id": 1,
+      "session_id": 1,
+      "enrollment_date": "2026-12-01",
+      "status": "Enrolled",
+      "fee": 2500,
+      "payment_status": "Paid"
+    },
+    {
+      "enrollment_id": 2,
+      "member_id": 2,
+      "session_id": 2,
+      "enrollment_date": "2026-12-02",
+      "status": "Enrolled",
+      "fee": 2200,
+      "payment_status": "Paid"
+    },
+    {
+      "enrollment_id": 3,
+      "member_id": 3,
+      "session_id": 3,
+      "enrollment_date": "2026-12-04",
+      "status": "Enrolled",
+      "fee": 1800,
+      "payment_status": "Pending"
+    },
+    {
+      "enrollment_id": 4,
+      "member_id": 5,
+      "session_id": 4,
+      "enrollment_date": "2026-12-05",
+      "status": "Enrolled",
+      "fee": 2000,
+      "payment_status": "Paid"
+    }
+  ],
+  "Attendance": [
+    {
+      "attendance_id": 1,
+      "member_id": 1,
+      "session_id": 1,
+      "attendance_date": "2026-12-10",
+      "status": "Present",
+      "check_in_time": "16:54",
+      "remarks": "Completed serve & volley drills"
+    },
+    {
+      "attendance_id": 2,
+      "member_id": 2,
+      "session_id": 2,
+      "attendance_date": "2026-12-10",
+      "status": "Present",
+      "check_in_time": "18:22",
+      "remarks": "200m freestyle pace target met"
+    },
+    {
+      "attendance_id": 3,
+      "member_id": 3,
+      "session_id": 3,
+      "attendance_date": "2026-12-09",
+      "status": "Late",
+      "check_in_time": "19:15",
+      "remarks": "Arrived 15 mins after warm-up"
+    }
+  ],
+  "Tournament": [
+    {
+      "tournament_id": 1,
+      "tournament_name": "Winter Open Tennis Championship",
+      "sport_id": 1,
+      "venue": "Center Tennis Court A",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-20",
+      "entry_fee": 1200
+    },
+    {
+      "tournament_id": 2,
+      "tournament_name": "Inter-Club 5v5 Futsal Cup",
+      "sport_id": 4,
+      "venue": "North Turf Ground",
+      "start_date": "2026-12-22",
+      "end_date": "2026-12-23",
+      "entry_fee": 3500
+    },
+    {
+      "tournament_id": 3,
+      "tournament_name": "Junior Aquatic Time Trials",
+      "sport_id": 2,
+      "venue": "Olympic Aquatic Pool",
+      "start_date": "2026-12-28",
+      "end_date": "2026-12-28",
+      "entry_fee": 800
+    }
+  ],
+  "Tournament_Registration": [
+    {
+      "registration_id": 1,
+      "member_id": 1,
+      "tournament_id": 1,
+      "registration_date": "2026-12-06",
+      "team_name": "Ace Strikers",
+      "payment_status": "Paid",
+      "result": "Qualified"
+    },
+    {
+      "registration_id": 2,
+      "member_id": 5,
+      "tournament_id": 2,
+      "registration_date": "2026-12-07",
+      "team_name": "North Turf XI",
+      "payment_status": "Paid",
+      "result": "Pending"
+    },
+    {
+      "registration_id": 3,
+      "member_id": 2,
+      "tournament_id": 3,
+      "registration_date": "2026-12-08",
+      "team_name": "Aqua Sharks",
+      "payment_status": "Pending",
+      "result": "Scheduled"
+    }
+  ]
+}
