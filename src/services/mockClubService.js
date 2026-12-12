@@ -138,6 +138,8 @@ export const mockClubService = {
   async getPublicOverview() {
     const data = readSeedStore();
     const sportById = new Map(data.Sport.map((s) => [s.sport_id, s]));
+    const coachById = new Map(data.Coach.map((c) => [c.coach_id, c]));
+    const facilityById = new Map(data.Facility.map((f) => [f.facility_id, f]));
     return {
       club: CLUB_PROFILE,
       sports: data.Sport,
@@ -157,6 +159,15 @@ export const mockClubService = {
         closing_time: f.closing_time,
         sport_name: sportById.get(f.sport_id)?.sport_name || "Multi-Sport",
       })),
+      trainingSessions: data.Training_Session.map((s) => ({
+        session_id: s.session_id,
+        sport_name: sportById.get(s.sport_id)?.sport_name || "Athletics",
+        coach_name: coachById.get(s.coach_id)?.name || "Club Coach",
+        facility_name: facilityById.get(s.facility_id)?.facility_name || "Main Arena",
+        session_date: s.session_date,
+        session_time: s.session_time,
+        duration: s.duration,
+      })),
       tournaments: data.Tournament.map((t) => ({
         tournament_id: t.tournament_id,
         tournament_name: t.tournament_name,
@@ -166,6 +177,14 @@ export const mockClubService = {
         end_date: t.end_date,
         entry_fee: t.entry_fee,
       })),
+      stats: {
+        totalMembers: data.Member.length,
+        totalSports: data.Sport.length,
+        totalCoaches: data.Coach.length,
+        totalSessions: data.Training_Session.length,
+        totalTournaments: data.Tournament.length,
+        totalFacilities: data.Facility.length,
+      },
       isSeedMode: true,
     };
   },

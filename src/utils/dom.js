@@ -1,17 +1,17 @@
-const SPORT_IMAGE_MAP = {
-  tennis: "/images/tennis.jpg",
-  swimming: "/images/swimming.jpg",
-  basketball: "/images/basketball.jpg",
-  football: "/images/football.jpg",
-  badminton: "/images/badminton.jpg",
+const SPORT_KEYS = ["tennis", "swimming", "basketball", "football", "badminton"];
+
+const SPORT_VARIANT_SUFFIX = {
+  venue: "-venue.jpg",
+  inset: "-inset.jpg",
+  coach: "-coach.jpg",
 };
 
-export function getSportImage(sportName) {
+export function getSportImage(sportName, variant = "default") {
   const key = String(sportName || "").trim().toLowerCase();
-  for (const [k, img] of Object.entries(SPORT_IMAGE_MAP)) {
-    if (key.includes(k)) return img;
-  }
-  return "/images/club-hero.jpg";
+  const matched = SPORT_KEYS.find((k) => key.includes(k));
+  if (!matched) return "/images/club-hero.jpg";
+  const suffix = SPORT_VARIANT_SUFFIX[variant] || ".jpg";
+  return `/images/${matched}${suffix}`;
 }
 
 export function escapeHtml(value) {

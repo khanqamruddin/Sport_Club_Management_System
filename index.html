@@ -8,7 +8,7 @@
   <link rel="icon" type="image/jpeg" href="/images/club-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div id="global-error-banner" class="global-error-banner hidden" role="alert">
@@ -19,8 +19,17 @@
   <div id="app">
     <!-- ==================== LANDING VIEW ==================== -->
     <section id="landing-view" class="view">
+      <div id="landing-ambient-bg" class="landing-ambient-bg" aria-hidden="true">
+        <div class="ambient-mesh-blob blob-1"></div>
+        <div class="ambient-mesh-blob blob-2"></div>
+        <svg class="ambient-court-svg court-ring-tr" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="180" stroke="currentColor" stroke-width="1.1" stroke-dasharray="10 14" />
+          <circle cx="200" cy="200" r="126" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10" />
+        </svg>
+      </div>
+
       <header class="landing-header">
-        <div class="spectrum-bar" aria-hidden="true"></div>
+        <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
         <div class="container header-inner">
           <button class="brand interactive-logo" type="button" title="Click to cycle sport crest">
             <span class="brand-mark logo-crest" data-logo-slot aria-hidden="true"></span>
@@ -31,20 +40,22 @@
           </button>
 
           <nav id="landing-nav" class="landing-nav" aria-label="Primary Navigation">
-            <a href="#about">About Club</a>
-            <a href="#facilities">Different Sports</a>
-            <a href="#club-live">Coach Specialists</a>
-            <a href="#features">Club Services</a>
+            <a href="#philosophy">Philosophy</a>
+            <a href="#facilities">Sports</a>
+            <a href="#schedule">Training</a>
+            <a href="#membership">Membership</a>
+            <a href="#stats">Statistics</a>
+            <a href="#tournaments">Tournaments</a>
           </nav>
 
           <div class="header-actions">
-            <button id="mobile-nav-btn" class="btn btn-outline btn-sm mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="landing-nav" aria-label="Toggle navigation menu">
+            <button id="mobile-nav-btn" class="btn btn-outline-light btn-sm mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="landing-nav" aria-label="Toggle navigation menu">
               Menu
             </button>
-            <button id="landing-login-btn" class="btn btn-navy btn-shine" type="button">
+            <button id="landing-login-btn" class="btn btn-yellow" type="button">
               <span>Login</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M15 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H15M10 17L15 12M15 12L10 7M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H15M10 17L15 12M15 12L10 7M15 12H3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
           </div>
@@ -52,324 +63,636 @@
       </header>
 
       <main>
+        <!-- SECTION 1: HERO -->
         <section class="hero">
-          <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-          <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
-          <div class="container hero-grid">
-            <div class="hero-copy hero-animate">
-              <div class="hero-badges-row">
-                <span class="eyebrow">Welcome to Khan Athletic &amp; Sports Club</span>
-                <span class="season-active-badge"><span class="live-pulse-dot"></span> Season 2026–2027 Active</span>
+          <img class="hero-bg-photo" src="/images/club-hero.jpg" alt="Floodlit Apex Athletics multi-sport complex at night" decoding="async" />
+          <div class="hero-cinematic-vignette" aria-hidden="true"></div>
+          <div class="hero-aurora" aria-hidden="true"></div>
+          <canvas id="hero-kinetic-canvas" class="hero-kinetic-canvas" aria-hidden="true"></canvas>
+          <div id="hero-spotlight" class="hero-spotlight" aria-hidden="true"></div>
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+
+          <!-- Tactical Court Trajectory SVG Overlay -->
+          <svg class="hero-tactical-svg" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="80" y1="530" x2="1360" y2="530" stroke="rgba(234,231,216,0.22)" stroke-width="1" />
+            <line x1="720" y1="60" x2="720" y2="690" stroke="rgba(234,231,216,0.16)" stroke-width="1" stroke-dasharray="4 8" />
+            <path d="M 380 430 Q 680 120 960 390" fill="none" stroke="#F5D000" stroke-width="1.6" stroke-dasharray="6 8" opacity="0.65" />
+            <circle cx="380" cy="430" r="4" fill="#F5D000" />
+            <circle cx="960" cy="390" r="4" fill="#EAE7D8" />
+          </svg>
+
+          <div class="container hero-stage">
+            <div class="hero-top-telemetry hero-animate">
+              <span class="mono-tag">[00] KHAN ATHLETIC &amp; SPORTS CLUB</span>
+              <span id="club-live-hours-badge" class="club-hours-badge"><span class="live-pulse-dot"></span> Open Today &middot; 05:30 – 22:00</span>
+              <span class="mono-tag">SEASON 2026–27</span>
+            </div>
+
+            <div class="hero-grid">
+              <div class="hero-copy hero-animate">
+                <div class="clip-line-wrap">
+                  <p class="hero-kicker mono-tag">SPORT_CLUB_MANAGEMENT_SYSTEM &middot; APEX ATHLETICS</p>
+                </div>
+                <h1 class="hero-display-title">
+                  <span class="clip-line-wrap"><span class="clip-reveal-word">TRAIN HARD.</span></span>
+                  <span class="clip-line-wrap"><span class="clip-reveal-word delay-1 text-yellow">PLAY APEX.</span></span>
+                </h1>
+                <p class="lead">
+                  Championship hard courts, 8-lane Olympic aquatics, indoor maple arenas, specialist coaches, and unified club operations—choreographed into one athletic system.
+                </p>
+                <div class="hero-cta">
+                  <button id="hero-login-btn" class="btn btn-yellow btn-lg" type="button">
+                    Login to Portal &rarr;
+                  </button>
+                  <button id="open-trial-btn" class="btn btn-outline-cream btn-lg" type="button">
+                    Book Trial Session
+                  </button>
+                  <a href="#facilities" class="btn btn-ghost-light btn-lg">Explore Sports</a>
+                </div>
               </div>
-              <h1>Train Stronger Across Every Sport with Expert Coaches &amp; Modern Facilities</h1>
-              <p class="lead">
-                <strong>Sport_Club_Management_System</strong> brings athletes, specialist coaches, indoor &amp; outdoor
-                arenas, structured training batches, and seasonal tournaments together—making every day at the club
-                organized, motivating, and effortless.
+
+              <!-- Interactive Venue HUD Card (Cube Inward 2s Auto-Swipe) -->
+              <div class="hero-preview hero-animate-delay" aria-label="Club Highlights and Sports Venues">
+                <div id="hero-tilt-card" class="preview-card">
+                  <div class="venue-carousel-viewport">
+                    <div id="venue-carousel-track" class="venue-carousel-track">
+                      <article class="venue-slide is-active" data-venue-name="Multi-Sport Complex" data-go-login="true" role="button" tabindex="0" aria-label="Multi-Sport Complex - Open login portal">
+                        <div class="preview-banner">
+                          <img src="/images/club-hero.jpg" alt="Modern illuminated multi-sport athletic complex" decoding="async" />
+                          <div class="preview-banner-overlay">
+                            <span class="mono-pill pill-yellow"><span class="live-pulse-dot"></span> CLUB ARENA</span>
+                            <span class="preview-tag">Multi-Sport Complex</span>
+                          </div>
+                        </div>
+                        <h3>Apex Athletics Complex</h3>
+                        <p class="preview-sub">Specialist coaching batches, floodlit courts, and seasonal tournaments.</p>
+                        <div class="preview-metrics">
+                          <div class="mini-kpi">
+                            <span class="mini-label">Racket Wings</span>
+                            <strong class="mini-val">Tennis &middot; Badminton</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Aquatics</span>
+                            <strong class="mini-val">8-Lane Olympic Pool</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Team Grounds</span>
+                            <strong class="mini-val">Basketball &middot; Turf</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Access Window</span>
+                            <strong class="mini-val">05:30 AM – 10:00 PM</strong>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="venue-slide" data-venue-name="Center Tennis Court A" data-go-login="true" role="button" tabindex="0" aria-label="Center Tennis Court A - Open login portal">
+                        <div class="preview-banner">
+                          <img src="/images/tennis-venue.jpg" alt="Floodlit Center Tennis Court A venue" decoding="async" />
+                          <div class="preview-banner-overlay">
+                            <span class="mono-pill pill-yellow"><span class="live-pulse-dot"></span> VENUE 01</span>
+                            <span class="preview-tag">East Wing Complex</span>
+                          </div>
+                        </div>
+                        <h3>Center Tennis Court A</h3>
+                        <p class="preview-sub">Pro floodlit hard courts engineered for singles, doubles drills, and tournament finals.</p>
+                        <div class="preview-metrics">
+                          <div class="mini-kpi">
+                            <span class="mini-label">Surface</span>
+                            <strong class="mini-val">Acrylic Hard Court</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Capacity</span>
+                            <strong class="mini-val">4 Players / Court</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Timings</span>
+                            <strong class="mini-val">06:00 – 22:00</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Head Coach</span>
+                            <strong class="mini-val">Kabir Mehta &middot; 11 Yrs</strong>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="venue-slide" data-venue-name="Olympic Aquatic Pool" data-go-login="true" role="button" tabindex="0" aria-label="Olympic Aquatic Pool - Open login portal">
+                        <div class="preview-banner">
+                          <img src="/images/swimming-venue.jpg" alt="Olympic Aquatic Pool 8-lane swimming venue" decoding="async" />
+                          <div class="preview-banner-overlay">
+                            <span class="mono-pill pill-yellow"><span class="live-pulse-dot"></span> VENUE 02</span>
+                            <span class="preview-tag">Aquatics Block</span>
+                          </div>
+                        </div>
+                        <h3>Olympic Aquatic Pool</h3>
+                        <p class="preview-sub">Climate-controlled 8-lane competition pool for freestyle sprints and lap endurance.</p>
+                        <div class="preview-metrics">
+                          <div class="mini-kpi">
+                            <span class="mini-label">Lanes</span>
+                            <strong class="mini-val">8 Competition Lanes</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Capacity</span>
+                            <strong class="mini-val">24 Swimmers</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Timings</span>
+                            <strong class="mini-val">05:30 – 21:00</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Head Coach</span>
+                            <strong class="mini-val">Ananya Iyer &middot; 8 Yrs</strong>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="venue-slide" data-venue-name="Indoor Basketball Arena" data-go-login="true" role="button" tabindex="0" aria-label="Indoor Basketball Arena - Open login portal">
+                        <div class="preview-banner">
+                          <img src="/images/basketball-venue.jpg" alt="Indoor Basketball Arena hardwood court venue" decoding="async" />
+                          <div class="preview-banner-overlay">
+                            <span class="mono-pill pill-yellow"><span class="live-pulse-dot"></span> VENUE 03</span>
+                            <span class="preview-tag">Main Pavilion</span>
+                          </div>
+                        </div>
+                        <h3>Indoor Basketball Arena</h3>
+                        <p class="preview-sub">FIBA-spec maple hardwood court with digital shot clocks and evening league seating.</p>
+                        <div class="preview-metrics">
+                          <div class="mini-kpi">
+                            <span class="mini-label">Flooring</span>
+                            <strong class="mini-val">Maple Hardwood Pro</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Capacity</span>
+                            <strong class="mini-val">30 Athletes</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Timings</span>
+                            <strong class="mini-val">07:00 – 22:00</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Head Coach</span>
+                            <strong class="mini-val">Marcus D&rsquo;Souza &middot; 14 Yrs</strong>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="venue-slide" data-venue-name="North Turf Ground" data-go-login="true" role="button" tabindex="0" aria-label="North Turf Ground - Open login portal">
+                        <div class="preview-banner">
+                          <img src="/images/football-venue.jpg" alt="North Turf Ground illuminated football pitch venue" decoding="async" />
+                          <div class="preview-banner-overlay">
+                            <span class="mono-pill pill-yellow"><span class="live-pulse-dot"></span> VENUE 04</span>
+                            <span class="preview-tag">North Field</span>
+                          </div>
+                        </div>
+                        <h3>North Turf Ground</h3>
+                        <p class="preview-sub">All-weather FIFA-grade synthetic pitch hosting 5v5, 11v11 conditioning, and club cups.</p>
+                        <div class="preview-metrics">
+                          <div class="mini-kpi">
+                            <span class="mini-label">Turf</span>
+                            <strong class="mini-val">FIFA Pro Synthetic</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Capacity</span>
+                            <strong class="mini-val">44 Players</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Timings</span>
+                            <strong class="mini-val">06:00 – 21:30</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Head Coach</span>
+                            <strong class="mini-val">Farhan Ali &middot; 9 Yrs</strong>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="venue-slide" data-venue-name="Badminton Wooden Courts" data-go-login="true" role="button" tabindex="0" aria-label="Badminton Wooden Courts - Open login portal">
+                        <div class="preview-banner">
+                          <img src="/images/badminton-venue.jpg" alt="Badminton Wooden Courts indoor venue" decoding="async" />
+                          <div class="preview-banner-overlay">
+                            <span class="mono-pill pill-yellow"><span class="live-pulse-dot"></span> VENUE 05</span>
+                            <span class="preview-tag">Indoor Racket Wing</span>
+                          </div>
+                        </div>
+                        <h3>Badminton Wooden Courts</h3>
+                        <p class="preview-sub">BWF-style shock-absorbent wooden courts crafted for fast footwork and doubles rallies.</p>
+                        <div class="preview-metrics">
+                          <div class="mini-kpi">
+                            <span class="mini-label">Court Mat</span>
+                            <strong class="mini-val">Cushioned Hardwood</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Capacity</span>
+                            <strong class="mini-val">16 Players</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Timings</span>
+                            <strong class="mini-val">06:00 – 22:00</strong>
+                          </div>
+                          <div class="mini-kpi">
+                            <span class="mini-label">Program</span>
+                            <strong class="mini-val">Singles &amp; Doubles</strong>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+
+                  <div class="venue-carousel-footer">
+                    <div class="venue-counter-wrap">
+                      <span id="venue-counter" class="venue-counter">1 / 6</span>
+                      <span id="venue-active-label" class="venue-active-label">Multi-Sport Complex</span>
+                      <span id="venue-paused-badge" class="venue-paused-pill hidden">Paused</span>
+                    </div>
+                    <div class="venue-controls-right">
+                      <div id="venue-dots" class="venue-dots" role="tablist" aria-label="Select sport venue">
+                        <button type="button" class="venue-dot is-active" data-venue-index="0" aria-label="Multi-Sport Complex"></button>
+                        <button type="button" class="venue-dot" data-venue-index="1" aria-label="Center Tennis Court A"></button>
+                        <button type="button" class="venue-dot" data-venue-index="2" aria-label="Olympic Aquatic Pool"></button>
+                        <button type="button" class="venue-dot" data-venue-index="3" aria-label="Indoor Basketball Arena"></button>
+                        <button type="button" class="venue-dot" data-venue-index="4" aria-label="North Turf Ground"></button>
+                        <button type="button" class="venue-dot" data-venue-index="5" aria-label="Badminton Wooden Courts"></button>
+                      </div>
+                      <div class="venue-nav-btns">
+                        <button id="venue-prev-btn" type="button" class="venue-nav-btn" aria-label="Previous venue">&larr;</button>
+                        <button id="venue-next-btn" type="button" class="venue-nav-btn" aria-label="Next venue">&rarr;</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="venue-auto-progress" aria-hidden="true">
+                    <div id="venue-progress-bar" class="venue-progress-bar"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-bottom-bar" aria-hidden="true">
+              <span class="mono-tag">[COURT &middot; POOL &middot; TURF]</span>
+              <span class="scroll-cue-pill">SCROLL DOWN &darr;</span>
+              <span class="mono-tag">PLOT 42 &middot; NEW DELHI</span>
+            </div>
+          </div>
+
+          <!-- Curved Warm Cream Dome Arch -->
+          <div class="dome-arch dome-arch-cream" aria-hidden="true">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+              <path d="M0,80 Q720,-20 1440,80 L1440,80 L0,80 Z" fill="#EAE7D8" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- SECTION 2: OUR PHILOSOPHY (WARM CREAM) -->
+        <section id="philosophy" class="section-cream">
+          <div class="container">
+            <div class="philosophy-manifesto">
+              <span class="mono-tag mono-dark">[01] OUR PHILOSOPHY</span>
+              <h2 class="manifesto-headline">
+                We train for the decisive point. Every sprint, stroke, and serve builds a club that never plays second best.
+              </h2>
+              <p class="manifesto-sub">
+                From morning fundamentals to floodlit championship finals, <strong>Apex Athletics</strong> unites athletes,
+                specialist coaches, and facility schedules under one sharp athletic standard.
               </p>
-              <div class="hero-cta">
-                <button id="hero-login-btn" class="btn btn-navy btn-lg btn-shine" type="button">
-                  Login to Portal
-                </button>
-                <a href="#facilities" class="btn btn-orange btn-lg">Explore Our Sports</a>
-              </div>
-              <div class="hero-stats">
-                <div class="stat-pill">
-                  <strong>5+ Sports</strong>
-                  <span>Tennis, Aquatics, Hoops &amp; Turf</span>
-                </div>
-                <div class="stat-pill">
-                  <strong>Specialist Coaches</strong>
-                  <span>Certified Training Mentors</span>
-                </div>
-                <div class="stat-pill">
-                  <strong>05:30 AM – 10 PM</strong>
-                  <span>Daily Courts, Pool &amp; Arenas</span>
-                </div>
-              </div>
             </div>
 
-            <div class="hero-preview hero-animate-delay" aria-label="Club Highlights">
-              <div class="preview-card">
-                <div class="preview-banner">
-                  <img src="/images/club-hero.jpg" alt="Modern illuminated multi-sport athletic complex" decoding="async" />
-                  <div class="preview-banner-overlay">
-                    <span class="badge badge-success"><span class="live-pulse-dot"></span> Club Highlights</span>
-                    <span class="preview-tag">Multi-Sport Complex</span>
+            <div class="philosophy-list-wrap">
+              <div class="philosophy-rows" id="philosophy-rows">
+                <div class="philosophy-row is-active" data-philosophy-img="/images/badminton-coach.jpg" data-philosophy-label="01 · RACKET PRECISION" data-go-login="true" role="button" tabindex="0">
+                  <span class="phil-title">Never miss a session</span>
+                  <span class="phil-num mono-tag">01</span>
+                  <span class="phil-desc">Structured morning and evening batches keep attendance and court slots locked in.</span>
+                </div>
+                <div class="philosophy-row" data-philosophy-img="/images/swimming-phil.jpg" data-philosophy-label="02 · OLYMPIC AQUATICS" data-go-login="true" role="button" tabindex="0">
+                  <span class="phil-title">Coach-led progression</span>
+                  <span class="phil-num mono-tag">02</span>
+                  <span class="phil-desc">Dedicated specialists with 8–14+ years of coaching pedigree guide every skill tier.</span>
+                </div>
+                <div class="philosophy-row" data-philosophy-img="/images/basketball-phil.jpg" data-philosophy-label="03 · INDOOR ARENA" data-go-login="true" role="button" tabindex="0">
+                  <span class="phil-title">Zero guesswork on gear &amp; fees</span>
+                  <span class="phil-num mono-tag">03</span>
+                  <span class="phil-desc">Transparent membership plans, instant receipts, and checked equipment on standby.</span>
+                </div>
+                <div class="philosophy-row" data-philosophy-img="/images/football-alt.jpg" data-philosophy-label="04 · MATCH READY TURF" data-go-login="true" role="button" tabindex="0">
+                  <span class="phil-title">Compete above the rim</span>
+                  <span class="phil-num mono-tag">04</span>
+                  <span class="phil-desc">Seasonal inter-club opens, 5v5 futsal cups, and timed aquatic trials test real grit.</span>
+                </div>
+              </div>
+
+              <div class="philosophy-preview-box" id="philosophy-preview-box" aria-hidden="true">
+                <img id="philosophy-preview-img" src="/images/badminton-coach.jpg" alt="Apex Athletics discipline showcase" />
+                <div class="philosophy-preview-caption" id="philosophy-preview-caption">01 &middot; RACKET PRECISION</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dome-arch dome-arch-forest" aria-hidden="true">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+              <path d="M0,80 Q720,-20 1440,80 L1440,80 L0,80 Z" fill="#172117" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- SECTION 3: SPORTS (DARK FOREST GREEN PINNED HORIZONTAL SCROLL STAGE) -->
+        <section id="facilities" class="section-forest">
+          <div id="sports-scroll-runway" class="sports-scroll-runway">
+            <div id="sports-sticky-stage" class="sports-sticky-stage">
+              <div class="container sports-stage-topbar">
+                <span class="mono-tag mono-yellow">[02] ANATOMY OF OUR SPORTS</span>
+                <span class="mono-tag">SCROLL TO EXPLORE DISCIPLINES &rarr;</span>
+              </div>
+
+              <div class="sports-horizontal-viewport">
+                <div id="public-sports-editorial" class="sports-horizontal-track">
+                  <div class="sport-track-intro">
+                    <span class="mono-tag mono-yellow">[FIVE ARENAS &middot; ONE SYSTEM]</span>
+                    <h2 class="display-xl">ANATOMY OF OUR SPORTS</h2>
+                    <p class="editorial-lead">
+                      Keep scrolling to glide across all five club sports, specialist capacities, and coaching formats.
+                    </p>
                   </div>
                 </div>
-                <h3>Everything Your Sports Club Needs</h3>
-                <p class="preview-sub">Specialist coaching batches, championship-grade venues, and seasonal tournaments.</p>
+              </div>
 
-                <div class="preview-metrics">
-                  <div class="mini-kpi">
-                    <span class="mini-label">Racket Sports</span>
-                    <strong class="mini-val">Tennis &middot; Badminton</strong>
+              <div class="container sports-stage-hud-wrap">
+                <div class="sport-sticky-hud" id="sport-stage-hud">
+                  <div class="hud-left-cluster">
+                    <span class="hud-badge-box" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7v5l3 3"></path>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="hud-clock-row">
+                        <span class="mono-tag">CLUB CLOCK</span>
+                        <strong id="hud-clock-time" class="hud-clock-digits">0.00</strong>
+                      </div>
+                      <div class="hud-readout-row">
+                        <span class="hud-readout" id="hud-active-sport">TENNIS</span>
+                        <span class="hud-count mono-tag" id="hud-active-count">1 / 5</span>
+                      </div>
+                    </div>
                   </div>
-                  <div class="mini-kpi">
-                    <span class="mini-label">Aquatics</span>
-                    <strong class="mini-val">8-Lane Olympic Pool</strong>
+                  <div class="hud-mid-cluster">
+                    <div class="hud-sub" id="hud-active-meta">OUTDOOR &middot; RACKET &middot; 60 MIN</div>
+                    <div class="hud-bar-track"><div class="hud-bar-fill" id="hud-progress-fill"></div></div>
                   </div>
-                  <div class="mini-kpi">
-                    <span class="mini-label">Team Arenas</span>
-                    <strong class="mini-val">Basketball &middot; Football</strong>
-                  </div>
-                  <div class="mini-kpi">
-                    <span class="mini-label">Coaching</span>
-                    <strong class="mini-val">Specialist Mentors</strong>
-                  </div>
-                </div>
-
-                <div class="preview-list">
-                  <div class="preview-row">
-                    <span>Tennis &middot; Coach Kabir Mehta</span>
-                    <span class="status-dot active">11 Yrs Exp</span>
-                  </div>
-                  <div class="preview-row">
-                    <span>Swimming &middot; Coach Ananya Iyer</span>
-                    <span class="status-dot info">8 Yrs Exp</span>
-                  </div>
-                  <div class="preview-row">
-                    <span>Basketball &middot; Coach Marcus D&rsquo;Souza</span>
-                    <span class="status-dot warn">14 Yrs Exp</span>
-                  </div>
+                  <button class="btn btn-yellow btn-sm" id="hud-login-btn" type="button">Enter Portal &rarr;</button>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="about" class="section section-alt">
+        <!-- SECTION 4: TRAINING (GRAPH-GRID DARK FOREST) -->
+        <section id="schedule" class="section-grid-dark">
           <div class="container">
-            <div class="section-head">
-              <span class="eyebrow">About the System</span>
-              <h2>What is Sport_Club_Management_System?</h2>
-              <p>
-                <strong>Sport_Club_Management_System</strong> is designed to streamline everyday life at an athletic club.
-                Instead of paper registers and missed schedules, members, coaches, and club administrators stay aligned on
-                memberships, training batches, court bookings, sports gear, and club championships.
-              </p>
-            </div>
-
-            <div class="about-grid">
-              <article class="info-card">
-                <h3>Seamless Member Experience</h3>
-                <p>
-                  From initial registration to flexible Monthly, Quarterly, and Annual Pro plans, members enjoy quick
-                  onboarding, clear renewal dates, and transparent fee receipts.
+            <div class="schedule-head-bar">
+              <div>
+                <span class="mono-tag mono-yellow">[03] COACHING &amp; TIMETABLE</span>
+                <h2 class="display-lg">TRAINING SESSIONS &amp; SPECIALISTS</h2>
+                <p class="editorial-lead">
+                  Filter upcoming batches by sport or review our certified mentors. Click any session to manage bookings.
                 </p>
-              </article>
-              <article class="info-card">
-                <h3>Guided Coaching &amp; Progression</h3>
-                <p>
-                  Athletes train in structured batches led by dedicated sport specialists, with organized session
-                  timetables, daily attendance check-ins, and consistent performance feedback.
-                </p>
-              </article>
-              <article class="info-card">
-                <h3>Modern Arenas &amp; Competitions</h3>
-                <p>
-                  Every court, Olympic pool lane, and turf ground runs on scheduled hours with match-ready equipment and
-                  year-round inter-club tournaments.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="features" class="section">
-          <div class="container">
-            <div class="section-head">
-              <span class="eyebrow">Club Services</span>
-              <h2>How Our Club Supports Every Athlete</h2>
-              <p>Click Login in the upper-right corner to enter the club management portal.</p>
-            </div>
-
-            <div class="features-grid">
-              <div class="feature-card">
-                <div class="feature-icon">01</div>
-                <h3>Athlete &amp; Staff Coordination</h3>
-                <p>Dedicated member profiles, front-desk support staff, and specialized coaching personnel across every discipline.</p>
               </div>
-              <div class="feature-card">
-                <div class="feature-icon">02</div>
-                <h3>Flexible Membership Plans</h3>
-                <p>Choose Monthly Starter, Quarterly Athlete, or Annual Pro plans tailored to recreational or competitive goals.</p>
+              <div id="public-schedule-filters" class="schedule-filter-pills" role="tablist" aria-label="Filter training batches by sport">
+                <button type="button" class="schedule-pill is-active" data-schedule-sport="ALL" aria-selected="true">All Sports</button>
+                <button type="button" class="schedule-pill" data-schedule-sport="Tennis" aria-selected="false">Tennis</button>
+                <button type="button" class="schedule-pill" data-schedule-sport="Swimming" aria-selected="false">Swimming</button>
+                <button type="button" class="schedule-pill" data-schedule-sport="Basketball" aria-selected="false">Basketball</button>
+                <button type="button" class="schedule-pill" data-schedule-sport="Football" aria-selected="false">Football</button>
+                <button type="button" class="schedule-pill" data-schedule-sport="Badminton" aria-selected="false">Badminton</button>
               </div>
-              <div class="feature-card">
-                <div class="feature-icon">03</div>
-                <h3>Transparent Fee Receipts</h3>
-                <p>Easy payments via UPI, Card, NetBanking, or Cash with instant official club fee receipts.</p>
-              </div>
-              <div class="feature-card">
-                <div class="feature-icon">04</div>
-                <h3>Dedicated Courts &amp; Gear</h3>
-                <p>Scheduled access to floodlit courts, indoor maple floors, and well-maintained club sports equipment.</p>
-              </div>
-              <div class="feature-card">
-                <div class="feature-icon">05</div>
-                <h3>Daily Coaching Sessions</h3>
-                <p>Morning and evening training batches led by certified specialists with punctual attendance tracking.</p>
-              </div>
-              <div class="feature-card">
-                <div class="feature-icon">06</div>
-                <h3>Tournaments &amp; Championships</h3>
-                <p>Seasonal opens, 5v5 futsal cups, and aquatic time trials that give club athletes real competitive exposure.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="facilities" class="section section-alt">
-          <div class="container">
-            <div class="section-head">
-              <span class="eyebrow">Multi-Sport Ready</span>
-              <h2>Supported Disciplines &amp; Venues</h2>
-              <p>Explore our championship-grade courts, aquatic center, and turf arenas managed inside the portal.</p>
-            </div>
-
-            <div class="sports-gallery">
-              <article class="sport-photo-card">
-                <div class="sport-photo-wrap">
-                  <img src="/images/tennis.jpg" alt="Floodlit championship tennis court action" loading="lazy" decoding="async" />
-                  <span class="sport-photo-badge">Outdoor &middot; Racket</span>
-                </div>
-                <div class="sport-photo-body">
-                  <h3>Tennis</h3>
-                  <p>Center Tennis Court A &middot; Singles &amp; doubles hard-court coaching</p>
-                </div>
-              </article>
-
-              <article class="sport-photo-card">
-                <div class="sport-photo-wrap">
-                  <img src="/images/swimming.jpg" alt="Olympic swimming pool freestyle athlete" loading="lazy" decoding="async" />
-                  <span class="sport-photo-badge">Indoor &middot; Aquatics</span>
-                </div>
-                <div class="sport-photo-body">
-                  <h3>Swimming</h3>
-                  <p>Olympic Aquatic Pool &middot; 8-lane competitive lap &amp; endurance training</p>
-                </div>
-              </article>
-
-              <article class="sport-photo-card">
-                <div class="sport-photo-wrap">
-                  <img src="/images/basketball.jpg" alt="Indoor maple wood basketball arena action" loading="lazy" decoding="async" />
-                  <span class="sport-photo-badge">Indoor &middot; Team</span>
-                </div>
-                <div class="sport-photo-body">
-                  <h3>Basketball</h3>
-                  <p>Indoor Basketball Arena &middot; Full-court drills &amp; tactical play</p>
-                </div>
-              </article>
-
-              <article class="sport-photo-card">
-                <div class="sport-photo-wrap">
-                  <img src="/images/football.jpg" alt="FIFA-grade evening floodlit football turf pitch" loading="lazy" decoding="async" />
-                  <span class="sport-photo-badge">Outdoor &middot; Team</span>
-                </div>
-                <div class="sport-photo-body">
-                  <h3>Football</h3>
-                  <p>North Turf Ground &middot; 5v5 &amp; 11v11 turf conditioning and match play</p>
-                </div>
-              </article>
-
-              <article class="sport-photo-card">
-                <div class="sport-photo-wrap">
-                  <img src="/images/badminton.jpg" alt="Indoor badminton player smashing shuttlecock" loading="lazy" decoding="async" />
-                  <span class="sport-photo-badge">Indoor &middot; Racket</span>
-                </div>
-                <div class="sport-photo-body">
-                  <h3>Badminton</h3>
-                  <p>Indoor Racket Courts &middot; Footwork, smash mechanics &amp; match practice</p>
-                </div>
-              </article>
-
-              <article class="sport-photo-card">
-                <div class="sport-photo-wrap">
-                  <img src="/images/club-hero.jpg" alt="Multi-sport athletic complex at dusk" loading="lazy" decoding="async" />
-                  <span class="sport-photo-badge">All-Sport Complex</span>
-                </div>
-                <div class="sport-photo-body">
-                  <h3>Multi-Sport Arena</h3>
-                  <p>Floodlit outdoor courts, indoor arenas, aquatic lanes &amp; tournament grounds open daily</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="club-live" class="section">
-          <div class="container">
-            <div class="section-head">
-              <span class="eyebrow">Coach Specialists &amp; Plans</span>
-              <h2>Meet Our Specialist Coaches, Plans &amp; Tournaments</h2>
-              <p id="public-club-meta">Khan Athletic &amp; Sports Club &middot; Daily 05:30 AM – 10:00 PM &middot; Plot 42, Sports Complex Avenue</p>
             </div>
 
             <div id="public-live-error" class="alert-error hidden" role="alert"></div>
 
-            <div class="live-two-col">
-              <div>
-                <h3 class="sub-section-title">Sport Coach Specialists</h3>
-                <div id="public-coaches-grid" class="coaches-grid"></div>
-              </div>
-              <div>
-                <h3 class="sub-section-title">Membership Plans</h3>
-                <div id="public-plans-grid" class="plans-stack"></div>
-              </div>
-            </div>
+            <div id="public-schedule-grid" class="schedule-cards-grid"></div>
 
-            <div class="live-tournaments-wrap">
-              <h3 class="sub-section-title">Upcoming Club Tournaments</h3>
-              <div id="public-tournaments-grid" class="tournaments-public-grid"></div>
-            </div>
-
-            <div class="club-rules-box">
-              <div>
-                <h3>Club House Rules &amp; Member Guidelines</h3>
-                <p class="muted-note">Standard ground &amp; court etiquette enforced by Administration</p>
+            <div class="coaches-editorial-block">
+              <div class="sub-head-row">
+                <span class="mono-tag mono-yellow">HEAD COACHES</span>
+                <h3>Specialist Coaching Staff</h3>
               </div>
-              <ul class="club-rules-list">
-                <li><strong>Non-Marking Footwear:</strong> Clean non-marking court shoes are mandatory on Indoor Basketball &amp; Badminton floors.</li>
-                <li><strong>4-Hour Cancellation Window:</strong> Training session and court cancellations must be reported at the front desk at least 4 hours prior.</li>
-                <li><strong>Equipment Desk Return:</strong> Club rackets, balls, and agility kits must be checked back in within 15 minutes after session end.</li>
-                <li><strong>On-Time Check-In:</strong> Athletes arriving more than 10 minutes after session start are marked <em>Late</em> on the coach roll call.</li>
-              </ul>
+              <div id="public-coaches-grid" class="coaches-grid"></div>
             </div>
           </div>
         </section>
 
-        <section id="workflow" class="section">
+        <!-- SECTION 5: MEMBERSHIP (DEEP BLACK ARCHITECTURAL) -->
+        <section id="membership" class="section-black">
           <div class="container">
-            <div class="section-head">
-              <span class="eyebrow">Join the Club</span>
-              <h2>How to Get Started at the Club</h2>
+            <div class="schedule-head-bar">
+              <div>
+                <span class="mono-tag mono-yellow">[04] ACCESS &amp; PLANS</span>
+                <h2 class="display-lg">MEMBERSHIP TIERS</h2>
+                <p class="editorial-lead">
+                  Transparent plans built for consistent training. Select any plan to sign in and register an athlete.
+                </p>
+              </div>
+              <button id="membership-trial-btn" class="btn btn-outline-cream" type="button">Request Free Walkthrough &rarr;</button>
             </div>
-            <div class="steps-row">
-              <div class="step-box">
-                <span class="step-num">Step 1</span>
-                <h3>Pick Your Sport &amp; Coach</h3>
-                <p>Explore Tennis, Swimming, Basketball, Football, or Badminton batches guided by our coach specialists.</p>
+
+            <div id="public-plans-grid" class="plans-architect-grid"></div>
+          </div>
+
+          <div class="dome-arch dome-arch-cream" aria-hidden="true">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+              <path d="M0,80 Q720,-20 1440,80 L1440,80 L0,80 Z" fill="#EAE7D8" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- SECTION 6: STATISTICS (WARM CREAM - HAND TO FLOOR TELEMETRY) -->
+        <section id="stats" class="section-cream">
+          <div class="container">
+            <div class="stats-telemetry-grid">
+              <div>
+                <span class="mono-tag mono-dark">[05] LIVE CLUB TELEMETRY</span>
+                <h2 class="display-xl dark-ink">ENGINEERED FOR PERFORMANCE.</h2>
+                <p id="public-club-meta" class="manifesto-sub">
+                  Khan Athletic &amp; Sports Club &middot; Daily 05:30 AM – 10:00 PM &middot; Plot 42, Sports Complex Avenue
+                </p>
+
+                <div id="public-stats-grid" class="telemetry-stats-grid">
+                  <div class="telemetry-stat-box">
+                    <strong data-stat-key="totalMembers" data-stat-target="5">0</strong>
+                    <span>REGISTERED MEMBERS</span>
+                  </div>
+                  <div class="telemetry-stat-box">
+                    <strong data-stat-key="totalSports" data-stat-target="5">0</strong>
+                    <span>AVAILABLE SPORTS</span>
+                  </div>
+                  <div class="telemetry-stat-box">
+                    <strong data-stat-key="totalCoaches" data-stat-target="4">0</strong>
+                    <span>SPECIALIST COACHES</span>
+                  </div>
+                  <div class="telemetry-stat-box">
+                    <strong data-stat-key="totalSessions" data-stat-target="4">0</strong>
+                    <span>TRAINING SESSIONS</span>
+                  </div>
+                  <div class="telemetry-stat-box">
+                    <strong data-stat-key="totalTournaments" data-stat-target="3">0</strong>
+                    <span>CLUB TOURNAMENTS</span>
+                  </div>
+                </div>
               </div>
-              <div class="step-box">
-                <span class="step-num">Step 2</span>
-                <h3>Select a Membership Plan</h3>
-                <p>Choose Monthly Starter, Quarterly Athlete, or Annual Pro access that fits your training routine.</p>
+
+              <!-- Court Architecture Wireframe Panel (from 00:23 of reference video) -->
+              <div class="telemetry-blueprint-card">
+                <div class="blueprint-top mono-tag">
+                  <span>LIVE VENUE SPECS</span>
+                  <span>ALL-WEATHER ARENAS</span>
+                </div>
+                <svg class="court-blueprint-svg" viewBox="0 0 420 220" fill="none" aria-hidden="true">
+                  <rect x="20" y="25" width="380" height="170" stroke="#080A08" stroke-width="1.5" />
+                  <line x1="210" y1="25" x2="210" y2="195" stroke="#080A08" stroke-width="2" />
+                  <circle cx="210" cy="110" r="38" stroke="#080A08" stroke-width="1.2" stroke-dasharray="5 5" />
+                  <path d="M 85 150 Q 210 35 335 142" stroke="#F5D000" stroke-width="2.4" stroke-dasharray="6 5" />
+                  <circle cx="85" cy="150" r="6" fill="#080A08" />
+                  <circle cx="210" cy="70" r="6" fill="#F5D000" stroke="#080A08" stroke-width="1.5" />
+                  <circle cx="335" cy="142" r="6" fill="#080A08" />
+                </svg>
+                <div class="testimonials-compact-grid">
+                  <article class="testimonial-quote">
+                    <p>&ldquo;Floodlit hard courts and structured coach drills lifted my match win rate within a month.&rdquo;</p>
+                    <span><strong>Aarav Sharma</strong> &middot; Tennis Singles</span>
+                  </article>
+                  <article class="testimonial-quote">
+                    <p>&ldquo;8-lane heated pool plus punctual coaching batches make daily lap training effortless.&rdquo;</p>
+                    <span><strong>Priya Nair</strong> &middot; Aquatics</span>
+                  </article>
+                </div>
               </div>
-              <div class="step-box">
-                <span class="step-num">Step 3</span>
-                <h3>Access the Club Portal</h3>
-                <p>Click Login in the upper-right corner to manage club schedules, training sessions, and events.</p>
+            </div>
+          </div>
+
+          <div class="dome-arch dome-arch-black" aria-hidden="true">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+              <path d="M0,80 Q720,-20 1440,80 L1440,80 L0,80 Z" fill="#080A08" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- SECTION 7: TOURNAMENTS + FAQ (CINEMATIC FULL-BLEED RISE) -->
+        <section id="tournaments" class="section-tournaments-hero">
+          <div class="tourney-backdrop-wrap">
+            <img class="tourney-bg-photo" src="/images/football.jpg" alt="Evening floodlit stadium pitch" loading="lazy" decoding="async" />
+            <div class="tourney-bg-scrim" aria-hidden="true"></div>
+            <div class="container tourney-banner-content">
+              <div class="tourney-giant-heading">
+                <span class="mono-tag mono-yellow">[06] CLUB COMPETITIONS</span>
+                <h2 class="display-xxl">COMPETE</h2>
               </div>
+
+              <div class="tourney-split-panel">
+                <div class="tourney-left-copy">
+                  <p>
+                    Seasonal tournaments across Tennis, Football, and Swimming are open. Review official brackets and dates,
+                    or sign in to register club players.
+                  </p>
+                  <div class="hero-cta">
+                    <button id="tourney-login-btn" class="btn btn-yellow btn-lg" type="button">Register via Portal &rarr;</button>
+                  </div>
+                </div>
+                <div id="public-tournaments-grid" class="tourney-schedule-rows"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="faq" class="container faq-dark-block">
+            <div class="editorial-section-head">
+              <span class="mono-tag mono-yellow">[07] CLUB GUIDELINES &amp; FAQ</span>
+              <h2 class="display-lg">FREQUENTLY ASKED</h2>
+            </div>
+
+            <div class="faq-list">
+              <article class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false">
+                  <span>Do I need prior tournament experience to join coaching batches?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel">
+                  <p>No. Every discipline runs structured beginner fundamentals alongside advanced match-play squads guided by our specialists.</p>
+                </div>
+              </article>
+              <article class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false">
+                  <span>Is club equipment available or must I bring personal gear?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel">
+                  <p>Our Equipment Desk stocks Pro Carbon tennis rackets, kickboards, Size-7 basketballs, and FIFA match footballs for members during active sessions.</p>
+                </div>
+              </article>
+              <article class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false">
+                  <span>What footwear rules apply to Indoor Basketball &amp; Badminton floors?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel">
+                  <p>Clean non-marking indoor court shoes are strictly mandatory to protect our sprung maple hardwood surfaces.</p>
+                </div>
+              </article>
+              <article class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false">
+                  <span>How do administrators access member, billing, and attendance records?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel">
+                  <p>Click any Sport, Session, Plan, or the top-right <strong>Login</strong> button to open the Apex Athletics Operations Portal.</p>
+                </div>
+              </article>
             </div>
           </div>
         </section>
       </main>
 
+      <!-- SECTION 8: MINIMALIST CINEMATIC FOOTER -->
       <footer class="landing-footer">
-        <div class="container footer-inner">
-          <p id="public-footer-copy">&copy; 2026 Khan Athletic &amp; Sports Club (Apex Athletics) &middot; Plot 42, Sports Complex Avenue &middot; +91 98110 01100</p>
-          <button class="footer-link-btn" id="footer-login-btn" type="button">Administration Login &rarr;</button>
+        <div class="container footer-grid">
+          <div class="footer-brand-col">
+            <div class="footer-brand-row">
+              <span class="brand-mark logo-crest" data-logo-slot aria-hidden="true"></span>
+              <div>
+                <strong>APEX ATHLETICS</strong>
+                <span>Khan Athletic &amp; Sports Club</span>
+              </div>
+            </div>
+            <p>Plot 42, Sports Complex Avenue, Sector 18, New Delhi &middot; +91 98110 01100</p>
+            <span id="footer-open-status" class="footer-open-pill"><span class="live-pulse-dot"></span> Open Daily · 05:30 – 22:00</span>
+          </div>
+
+          <div class="footer-links-col">
+            <h4>CLUB</h4>
+            <a href="#philosophy">Philosophy</a>
+            <a href="#facilities">Sports &amp; Venues</a>
+            <a href="#schedule">Training</a>
+            <a href="#membership">Membership</a>
+          </div>
+
+          <div class="footer-links-col">
+            <h4>EXPLORE</h4>
+            <a href="#stats">Statistics</a>
+            <a href="#tournaments">Tournaments</a>
+            <a href="#faq">FAQ</a>
+            <button class="footer-link-btn" id="footer-trial-btn" type="button">Book Trial Pass</button>
+            <button class="footer-link-btn" id="footer-login-btn" type="button">Admin Login &rarr;</button>
+          </div>
+
+          <div class="footer-emblem-col" aria-hidden="true">
+            <svg class="footer-crest-wire" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="48" stroke="#EAE7D8" stroke-width="1" stroke-dasharray="4 6" opacity="0.35" />
+              <circle cx="60" cy="60" r="30" stroke="#F5D000" stroke-width="1.4" opacity="0.85" />
+              <path d="M 35 60 Q 60 35 85 60 Q 60 85 35 60 Z" stroke="#F5D000" stroke-width="1.2" opacity="0.7" />
+              <line x1="60" y1="8" x2="60" y2="112" stroke="#EAE7D8" stroke-width="0.9" opacity="0.25" />
+            </svg>
+          </div>
+        </div>
+        <div class="container footer-bottom-bar">
+          <p id="public-footer-copy">&copy; 2026 Khan Athletic &amp; Sports Club (Apex Athletics). All rights reserved.</p>
+          <span class="mono-tag">ADMINISTRATION: QAMRUDDIN KHAN</span>
         </div>
       </footer>
     </section>
@@ -380,21 +703,21 @@
         <aside class="login-aside">
           <div class="login-aside-body">
             <div class="hero-badges-row">
-              <span class="eyebrow eyebrow-light">Sport_Club_Management_System</span>
-              <span class="season-active-badge"><span class="live-pulse-dot"></span> Season 2026–2027</span>
+              <span class="mono-pill pill-yellow">APEX ATHLETICS &middot; PORTAL</span>
+              <span class="club-hours-badge"><span class="live-pulse-dot"></span> Season 2026–2027</span>
             </div>
             <h2>Club Administration &amp; Operations Portal</h2>
             <p>
               Sign in to manage club members, staff, specialist coaches, sports facilities, training sessions,
               attendance roll calls, fee receipts, equipment inventory, and tournament brackets.
             </p>
-            <div class="login-bands-preview" aria-hidden="true">
-              <span class="login-band-pill band-yellow">Dashboard</span>
-              <span class="login-band-pill band-pink">People</span>
-              <span class="login-band-pill band-green">Programs</span>
-              <span class="login-band-pill band-blue">Operations</span>
-              <span class="login-band-pill band-purple">Finance &amp; Cups</span>
-              <span class="login-band-pill band-peach">Schema</span>
+            <div class="login-highlights-pills" aria-hidden="true">
+              <span class="login-pill-chip">Member Directory</span>
+              <span class="login-pill-chip">Specialist Coaches</span>
+              <span class="login-pill-chip">Training Timetables</span>
+              <span class="login-pill-chip">Official Receipts</span>
+              <span class="login-pill-chip">Roll Call</span>
+              <span class="login-pill-chip">Tournaments</span>
             </div>
             <ul class="aside-list">
               <li>Protected Administration session access</li>
@@ -410,7 +733,7 @@
 
         <main class="login-main">
           <div class="login-card">
-            <div class="spectrum-bar login-card-spectrum" aria-hidden="true"></div>
+            <div class="accent-bar-yellow login-card-spectrum" aria-hidden="true"></div>
             <div class="login-card-header">
               <button class="brand interactive-logo login-logo" type="button" title="Click to cycle sport crest">
                 <span class="brand-mark logo-crest" data-logo-slot aria-hidden="true"></span>
@@ -419,8 +742,7 @@
                   <span class="brand-emblem-tag" data-logo-label>Sport Club</span>
                 </span>
               </button>
-              <h1>Administration Login</h1>
-              <p>Authorized Admin access only to open the Dashboard.</p>
+              <h1>Login</h1>
             </div>
 
             <form id="login-form" novalidate>
@@ -451,6 +773,7 @@
                     Show
                   </button>
                 </div>
+                <div id="caps-lock-hint" class="caps-lock-hint hidden" role="status">Caps Lock is active</div>
               </div>
 
               <div class="form-meta">
@@ -462,7 +785,7 @@
 
               <div id="login-error" class="alert-error hidden" role="alert"></div>
 
-              <button id="login-submit-btn" class="btn btn-navy btn-block btn-lg btn-shine" type="submit">
+              <button id="login-submit-btn" class="btn btn-yellow btn-block btn-lg" type="submit">
                 Sign In to Dashboard
               </button>
             </form>
@@ -473,9 +796,28 @@
 
     <!-- ==================== DASHBOARD VIEW ==================== -->
     <section id="dashboard-view" class="view hidden">
-      <div class="dash-shell">
-        <aside class="dash-sidebar">
+      <div id="dash-shell" class="dash-shell is-sidebar-collapsed">
+        <div id="dash-sidebar-backdrop" class="dash-sidebar-backdrop hidden" aria-hidden="true"></div>
+        <aside id="dash-sidebar" class="dash-sidebar" aria-label="Dashboard Sidebar">
           <div class="sidebar-crest-card">
+            <div class="sidebar-toggle-row">
+              <button
+                id="dash-sidebar-dots-btn"
+                class="sidebar-dots-btn"
+                type="button"
+                aria-label="Expand sidebar menu"
+                aria-expanded="false"
+                aria-controls="dash-sidebar"
+                title="Show or hide sidebar labels"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2.1"></circle>
+                  <circle cx="12" cy="12" r="2.1"></circle>
+                  <circle cx="12" cy="19" r="2.1"></circle>
+                </svg>
+              </button>
+              <button id="dash-sidebar-close" class="dash-sidebar-close" type="button" aria-label="Close navigation">&times;</button>
+            </div>
             <button class="dash-brand interactive-logo" type="button" title="Click to cycle sport crest">
               <span class="brand-mark logo-crest sidebar-logo-box" data-logo-slot aria-hidden="true"></span>
               <span class="sidebar-brand-title">APEX ATHLETICS</span>
@@ -504,6 +846,13 @@
           <header class="dash-topbar">
             <div class="topbar-left">
               <div class="topbar-title-row">
+                <button id="dash-menu-btn" class="dash-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                  </svg>
+                </button>
                 <h1 id="dash-page-title">ADMINISTRATION OVERVIEW</h1>
                 <span id="dash-table-pill" class="badge badge-emerald hidden">TABLE</span>
                 <span id="dash-mode-badge" class="seed-pill hidden">Seed Mode (Local Demo)</span>
@@ -521,24 +870,30 @@
             </div>
 
             <div class="dash-topbar-actions">
-              <button id="reset-seed-btn" class="btn btn-outline btn-sm hidden" type="button" title="Restore sample seed data">
+              <button id="reset-seed-btn" class="btn btn-outline-light btn-sm hidden" type="button" title="Restore sample seed data">
                 Reset Demo Data
               </button>
               <div class="topbar-admin-meta">
                 <strong id="topbar-user-name">Qamruddin Khan</strong>
                 <span id="topbar-user-role">Administration</span>
               </div>
-              <button id="dash-logout-btn" class="btn btn-navy btn-sm" type="button">Logout</button>
+              <button id="dash-logout-btn" class="btn btn-yellow btn-sm" type="button">Logout</button>
             </div>
           </header>
 
           <main class="dash-main">
             <!-- Loading State -->
-            <div id="dash-loading-state" class="state-card hidden" role="status" aria-live="polite">
-              <div class="loading-spinner" aria-hidden="true"></div>
-              <div>
-                <strong>Loading club data...</strong>
-                <p class="muted-note">Fetching records and operational metrics.</p>
+            <div id="dash-loading-state" class="skeleton-wrap hidden" role="status" aria-live="polite">
+              <div class="skeleton-kpis" aria-hidden="true">
+                <div class="skeleton-card shimmer"></div>
+                <div class="skeleton-card shimmer"></div>
+                <div class="skeleton-card shimmer"></div>
+                <div class="skeleton-card shimmer"></div>
+              </div>
+              <div class="skeleton-panel shimmer" aria-hidden="true"></div>
+              <div class="skeleton-status-row">
+                <div class="loading-spinner" aria-hidden="true"></div>
+                <span>Loading Apex Athletics operations &amp; metrics...</span>
               </div>
             </div>
 
@@ -548,7 +903,7 @@
                 <strong>Unable to Load Dashboard Data</strong>
                 <p id="dash-error-message" class="muted-note">Backend API is unreachable.</p>
               </div>
-              <button id="dash-retry-btn" class="btn btn-navy btn-sm" type="button">Retry</button>
+              <button id="dash-retry-btn" class="btn btn-yellow btn-sm" type="button">Retry</button>
             </div>
 
             <!-- Overview Tab -->
@@ -578,20 +933,32 @@
                   </div>
                   <div class="quick-actions-grid">
                     <button class="quick-action-btn" data-quick-add="Member" type="button">
-                      <strong>+ Add Member</strong>
-                      <span>Register a new athlete into Member</span>
+                      <span>
+                        <strong>+ Add Member</strong>
+                        <span>Register a new athlete into Member</span>
+                      </span>
+                      <span class="quick-action-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                     <button class="quick-action-btn" data-quick-add="Payment" type="button">
-                      <strong>+ Record Payment</strong>
-                      <span>Log fee receipt in Payment</span>
+                      <span>
+                        <strong>+ Record Payment</strong>
+                        <span>Log fee receipt in Payment</span>
+                      </span>
+                      <span class="quick-action-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                     <button class="quick-action-btn" data-quick-add="Training_Session" type="button">
-                      <strong>+ Schedule Training Session</strong>
-                      <span>Assign Sport, Coach &amp; Facility</span>
+                      <span>
+                        <strong>+ Schedule Training Session</strong>
+                        <span>Assign Sport, Coach &amp; Facility</span>
+                      </span>
+                      <span class="quick-action-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                     <button class="quick-action-btn" data-quick-add="Tournament" type="button">
-                      <strong>+ Launch Tournament</strong>
-                      <span>Create event &amp; open registrations</span>
+                      <span>
+                        <strong>+ Launch Tournament</strong>
+                        <span>Create event &amp; open registrations</span>
+                      </span>
+                      <span class="quick-action-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
                 </section>
@@ -630,10 +997,10 @@
                 <div class="table-panel-header">
                   <h2 id="table-list-heading">LIST OF RECORDS</h2>
                   <div class="toolbar-actions">
-                    <button id="timetable-toggle-btn" class="btn btn-orange hidden" type="button">Weekly Timetable</button>
-                    <button id="rollcall-open-btn" class="btn btn-orange hidden" type="button">Session Roll Call</button>
-                    <button id="export-csv-btn" class="btn btn-orange" type="button">Export CSV</button>
-                    <button id="add-record-btn" class="btn btn-navy" type="button">+ Add Record</button>
+                    <button id="timetable-toggle-btn" class="btn btn-outline-light hidden" type="button">Weekly Timetable</button>
+                    <button id="rollcall-open-btn" class="btn btn-outline-light hidden" type="button">Session Roll Call</button>
+                    <button id="export-csv-btn" class="btn btn-outline-light" type="button">Export CSV</button>
+                    <button id="add-record-btn" class="btn btn-yellow" type="button">+ Add Record</button>
                   </div>
                 </div>
 
@@ -641,7 +1008,13 @@
 
                 <div class="toolbar-search-row">
                   <div class="toolbar-filters">
-                    <input id="table-search" type="search" placeholder="Search records in this table..." />
+                    <div class="search-input-wrap">
+                      <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                      <input id="table-search" type="search" placeholder="Search records in this table..." />
+                    </div>
                     <select id="table-filter-select" class="hidden" aria-label="Filter table"></select>
                   </div>
                   <div id="table-mini-stats" class="mini-stats-boxes"></div>
@@ -659,19 +1032,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Database Schema Explorer Tab -->
-            <div id="tab-schema" class="dash-tab hidden">
-              <div class="panel">
-                <div class="panel-head">
-                  <div>
-                    <h2>14-Table Relational Database Schema</h2>
-                    <p class="muted-note">Click any table card to jump directly to its live records and CRUD controls.</p>
-                  </div>
-                </div>
-                <div id="schema-cards-grid" class="schema-grid"></div>
-              </div>
-            </div>
           </main>
         </div>
       </div>
@@ -680,7 +1040,7 @@
     <!-- ==================== 404 NOT FOUND VIEW ==================== -->
     <section id="notfound-view" class="view notfound-view hidden" aria-labelledby="notfound-title">
       <div class="notfound-card">
-        <div class="spectrum-bar login-card-spectrum" aria-hidden="true"></div>
+        <div class="accent-bar-yellow login-card-spectrum" aria-hidden="true"></div>
         <div class="notfound-brand">
           <img src="/images/club-logo.jpg" alt="Apex Athletics Logo" class="notfound-logo" />
           <span>Apex Athletics</span>
@@ -691,8 +1051,8 @@
           The page you requested (<code id="notfound-path">/unknown</code>) does not exist or may have been moved.
         </p>
         <div class="notfound-actions">
-          <button id="notfound-home-btn" class="btn btn-navy btn-lg btn-shine" type="button">Return to Homepage</button>
-          <button id="notfound-back-btn" class="btn btn-orange btn-lg" type="button">Go Back</button>
+          <button id="notfound-home-btn" class="btn btn-yellow btn-lg" type="button">Return to Homepage</button>
+          <button id="notfound-back-btn" class="btn btn-outline-light btn-lg" type="button">Go Back</button>
         </div>
       </div>
     </section>
@@ -709,8 +1069,8 @@
         <div id="record-form-fields" class="modal-fields-grid"></div>
         <div id="record-form-error" class="alert-error hidden" role="alert"></div>
         <div class="modal-actions">
-          <button class="btn btn-outline" data-close-modal type="button">Cancel</button>
-          <button id="record-submit-btn" class="btn btn-primary" type="submit">Save Record</button>
+          <button class="btn btn-outline-light" data-close-modal type="button">Cancel</button>
+          <button id="record-submit-btn" class="btn btn-yellow" type="submit">Save Record</button>
         </div>
       </form>
     </div>
@@ -723,7 +1083,7 @@
       </div>
       <p id="confirm-modal-message" class="confirm-text"></p>
       <div class="modal-actions">
-        <button class="btn btn-outline" data-close-modal type="button">Cancel</button>
+        <button class="btn btn-outline-light" data-close-modal type="button">Cancel</button>
         <button id="confirm-delete-btn" class="btn btn-danger" type="button">Delete Record</button>
       </div>
     </div>
@@ -736,8 +1096,8 @@
       </div>
       <div id="receipt-body" class="receipt-sheet"></div>
       <div class="modal-actions no-print">
-        <button class="btn btn-outline" data-close-modal type="button">Close</button>
-        <button id="print-receipt-btn" class="btn btn-primary" type="button">Print / Save PDF</button>
+        <button class="btn btn-outline-light" data-close-modal type="button">Close</button>
+        <button id="print-receipt-btn" class="btn btn-yellow" type="button">Print / Save PDF</button>
       </div>
     </div>
 
@@ -760,8 +1120,8 @@
       <div id="rollcall-roster" class="rollcall-roster"></div>
       <div id="rollcall-error" class="alert-error hidden" role="alert"></div>
       <div class="modal-actions">
-        <button class="btn btn-outline" data-close-modal type="button">Cancel</button>
-        <button id="rollcall-save-btn" class="btn btn-primary" type="button">Save Roll Call</button>
+        <button class="btn btn-outline-light" data-close-modal type="button">Cancel</button>
+        <button id="rollcall-save-btn" class="btn btn-yellow" type="button">Save Roll Call</button>
       </div>
     </div>
 
@@ -773,12 +1133,58 @@
       </div>
       <div id="member-profile-body"></div>
       <div class="modal-actions">
-        <button class="btn btn-primary" data-close-modal type="button">Done</button>
+        <button class="btn btn-yellow" data-close-modal type="button">Done</button>
       </div>
+    </div>
+
+    <!-- Trial Session / Club Tour Modal -->
+    <div id="trial-modal" class="modal modal-sm hidden" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+      <div class="modal-head">
+        <h3 id="trial-modal-title">Book a Free Trial Session</h3>
+        <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="trial-form" novalidate>
+        <div class="form-group">
+          <label for="trial-name">Full Name</label>
+          <input id="trial-name" type="text" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="trial-phone">Mobile Number (10 digits)</label>
+          <input id="trial-phone" type="tel" placeholder="9876543210" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label for="trial-sport">Preferred Sport Venue</label>
+          <select id="trial-sport">
+            <option value="Tennis">Tennis &middot; Center Tennis Court A</option>
+            <option value="Swimming">Swimming &middot; Olympic Aquatic Pool</option>
+            <option value="Basketball">Basketball &middot; Indoor Basketball Arena</option>
+            <option value="Football">Football &middot; North Turf Ground</option>
+            <option value="Badminton">Badminton &middot; Wooden Courts</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="trial-slot">Preferred Batch Window</label>
+          <select id="trial-slot">
+            <option value="Morning (06:00 AM – 09:00 AM)">Morning (06:00 AM – 09:00 AM)</option>
+            <option value="Evening (05:00 PM – 09:00 PM)">Evening (05:00 PM – 09:00 PM)</option>
+            <option value="Weekend Walkthrough">Weekend Walkthrough</option>
+          </select>
+        </div>
+        <div id="trial-form-error" class="alert-error hidden" role="alert"></div>
+        <div id="trial-confirm-box" class="trial-confirm-box hidden" role="status"></div>
+        <div class="modal-actions">
+          <button class="btn btn-outline-light" data-close-modal type="button">Close</button>
+          <button id="trial-submit-btn" class="btn btn-yellow" type="submit">Confirm Trial Request</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-message"></span>
+    <button id="toast-close" class="toast-close" type="button" aria-label="Dismiss notification">&times;</button>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -12,13 +12,6 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     "Finance & Competitions",
   ];
 
-  const GROUP_BANDS = {
-    People: "nav-band-pink",
-    "Programs & Plans": "nav-band-green",
-    "Operations & Training": "nav-band-blue",
-    "Finance & Competitions": "nav-band-purple",
-  };
-
   const LOGO_LABELS = [
     "Sport Club",
     "Tennis",
@@ -51,25 +44,66 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     dashboardView: document.getElementById("dashboard-view"),
     notfoundView: document.getElementById("notfound-view"),
 
+    scrollProgressBar: document.getElementById("scroll-progress-bar"),
+    heroSection: document.querySelector("#landing-view .hero"),
+    heroCanvas: document.getElementById("hero-kinetic-canvas"),
+    heroSpotlight: document.getElementById("hero-spotlight"),
+    heroTiltCard: document.getElementById("hero-tilt-card"),
+    venueTrack: document.getElementById("venue-carousel-track"),
+    venueDots: document.getElementById("venue-dots"),
+    venueCounter: document.getElementById("venue-counter"),
+    venueActiveLabel: document.getElementById("venue-active-label"),
+    venuePrevBtn: document.getElementById("venue-prev-btn"),
+    venueNextBtn: document.getElementById("venue-next-btn"),
+    venueProgressBar: document.getElementById("venue-progress-bar"),
+    venuePausedBadge: document.getElementById("venue-paused-badge"),
+
     mobileNavBtn: document.getElementById("mobile-nav-btn"),
     landingNav: document.getElementById("landing-nav"),
     landingLoginBtn: document.getElementById("landing-login-btn"),
     heroLoginBtn: document.getElementById("hero-login-btn"),
+    openTrialBtn: document.getElementById("open-trial-btn"),
+    membershipTrialBtn: document.getElementById("membership-trial-btn"),
+    footerTrialBtn: document.getElementById("footer-trial-btn"),
     footerLoginBtn: document.getElementById("footer-login-btn"),
+    hudLoginBtn: document.getElementById("hud-login-btn"),
+    tourneyLoginBtn: document.getElementById("tourney-login-btn"),
+    clubLiveHoursBadge: document.getElementById("club-live-hours-badge"),
+    footerOpenStatus: document.getElementById("footer-open-status"),
+    philosophyRows: document.getElementById("philosophy-rows"),
+    philosophyPreviewImg: document.getElementById("philosophy-preview-img"),
+    philosophyPreviewCaption: document.getElementById("philosophy-preview-caption"),
+    publicSportsEditorial: document.getElementById("public-sports-editorial"),
+    sportsRunway: document.getElementById("sports-scroll-runway"),
+    sportsStickyStage: document.getElementById("sports-sticky-stage"),
+    hudClockTime: document.getElementById("hud-clock-time"),
+    hudActiveSport: document.getElementById("hud-active-sport"),
+    hudActiveCount: document.getElementById("hud-active-count"),
+    hudActiveMeta: document.getElementById("hud-active-meta"),
+    hudProgressFill: document.getElementById("hud-progress-fill"),
+    publicStatsGrid: document.getElementById("public-stats-grid"),
 
     notfoundPath: document.getElementById("notfound-path"),
     notfoundHomeBtn: document.getElementById("notfound-home-btn"),
     notfoundBackBtn: document.getElementById("notfound-back-btn"),
 
     loginModeLabel: document.getElementById("login-mode-label"),
+    loginCard: document.querySelector(".login-card"),
     loginForm: document.getElementById("login-form"),
     loginEmail: document.getElementById("login-email"),
     loginPassword: document.getElementById("login-password"),
     togglePasswordBtn: document.getElementById("toggle-password-btn"),
+    capsLockHint: document.getElementById("caps-lock-hint"),
     rememberMe: document.getElementById("remember-me"),
     loginError: document.getElementById("login-error"),
     loginSubmitBtn: document.getElementById("login-submit-btn"),
 
+    dashShell: document.getElementById("dash-shell"),
+    dashSidebar: document.getElementById("dash-sidebar"),
+    dashSidebarDotsBtn: document.getElementById("dash-sidebar-dots-btn"),
+    dashSidebarBackdrop: document.getElementById("dash-sidebar-backdrop"),
+    dashSidebarClose: document.getElementById("dash-sidebar-close"),
+    dashMenuBtn: document.getElementById("dash-menu-btn"),
     dashNav: document.getElementById("dash-nav"),
     dashLogoutBtn: document.getElementById("dash-logout-btn"),
     dashPageTitle: document.getElementById("dash-page-title"),
@@ -91,7 +125,6 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
 
     tabOverview: document.getElementById("tab-overview"),
     tabTable: document.getElementById("tab-table"),
-    tabSchema: document.getElementById("tab-schema"),
 
     overviewKpis: document.getElementById("overview-kpis"),
     overviewSportsStrip: document.getElementById("overview-sports-strip"),
@@ -114,13 +147,14 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     dynamicTableBody: document.getElementById("dynamic-table-body"),
     exportCsvBtn: document.getElementById("export-csv-btn"),
     addRecordBtn: document.getElementById("add-record-btn"),
-    schemaCardsGrid: document.getElementById("schema-cards-grid"),
 
     publicClubMeta: document.getElementById("public-club-meta"),
     publicLiveError: document.getElementById("public-live-error"),
     publicCoachesGrid: document.getElementById("public-coaches-grid"),
     publicPlansGrid: document.getElementById("public-plans-grid"),
     publicTournamentsGrid: document.getElementById("public-tournaments-grid"),
+    publicScheduleFilters: document.getElementById("public-schedule-filters"),
+    publicScheduleGrid: document.getElementById("public-schedule-grid"),
 
     modalBackdrop: document.getElementById("modal-backdrop"),
     recordModal: document.getElementById("record-modal"),
@@ -149,7 +183,18 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     memberProfileTitle: document.getElementById("member-profile-title"),
     memberProfileBody: document.getElementById("member-profile-body"),
 
+    trialModal: document.getElementById("trial-modal"),
+    trialForm: document.getElementById("trial-form"),
+    trialName: document.getElementById("trial-name"),
+    trialPhone: document.getElementById("trial-phone"),
+    trialSport: document.getElementById("trial-sport"),
+    trialSlot: document.getElementById("trial-slot"),
+    trialFormError: document.getElementById("trial-form-error"),
+    trialConfirmBox: document.getElementById("trial-confirm-box"),
+
     toast: document.getElementById("toast"),
+    toastMessage: document.getElementById("toast-message"),
+    toastClose: document.getElementById("toast-close"),
   };
 
   function showGlobalError(message) {
@@ -176,12 +221,16 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
   });
 
   function showToast(message) {
-    els.toast.textContent = message;
+    if (els.toastMessage) {
+      els.toastMessage.textContent = message;
+    } else {
+      els.toast.textContent = message;
+    }
     els.toast.classList.remove("hidden");
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => {
       els.toast.classList.add("hidden");
-    }, 3000);
+    }, 3200);
   }
 
   function renderInteractiveLogos(pulse = false) {
@@ -231,10 +280,19 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
 
     if (cleanPath === "/") {
       showView("landing");
+      updateScrollProgress();
+      initHeroTilt();
+      initHeroVenueCarousel();
+      initHeroBackgroundCanvas();
+      initPhilosophyInteractions();
+      initVideoScrollChoreography();
       observeRevealElements();
       await loadPublicOverview();
       return;
     }
+
+    stopHeroVenueAutoplay();
+    stopHeroBgAnimation();
 
     if (cleanPath === "/login") {
       showView("login");
@@ -258,10 +316,633 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     showView("notfound");
   }
 
+  let heroTiltBound = false;
+  let venueCarouselBound = false;
+  let venueAutoTimer = null;
+  let venueAutoPaused = false;
+  let venueStartAutoplay = () => {};
+
+  let heroBgBound = false;
+  let heroBgRafId = null;
+  let heroInViewport = true;
+  let heroBgStartLoop = () => {};
+
+  function stopHeroBgAnimation() {
+    if (heroBgRafId !== null) {
+      cancelAnimationFrame(heroBgRafId);
+      heroBgRafId = null;
+    }
+  }
+
+  function initHeroBackgroundCanvas() {
+    const canvas = els.heroCanvas;
+    const hero = els.heroSection;
+    if (!canvas || !hero || prefersReducedMotion()) return;
+
+    if (heroBgBound) {
+      heroBgStartLoop();
+      return;
+    }
+    heroBgBound = true;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    function buildParticles() {
+      const count = width < 768 ? 22 : 44;
+      particles = Array.from({ length: count }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: -0.18 - Math.random() * 0.32,
+        r: 1.4 + (idx % 3) * 0.75,
+        alpha: 0.35 + (idx % 4) * 0.14,
+      }));
+    }
+
+    function resizeCanvas() {
+      const rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildParticles();
+    }
+
+    function drawSilkWaves(t) {
+      const waveConfigs = [
+        { amp: 24, freq: 0.0045, speed: 0.0011, yBase: 0.72, color: "rgba(245, 208, 0, 0.06)" },
+        { amp: 18, freq: 0.0062, speed: -0.0008, yBase: 0.81, color: "rgba(234, 231, 216, 0.05)" },
+      ];
+      for (const w of waveConfigs) {
+        ctx.beginPath();
+        const startY = height * w.yBase;
+        ctx.moveTo(0, height);
+        for (let x = 0; x <= width; x += 24) {
+          const y = startY + Math.sin(x * w.freq + t * w.speed) * w.amp + Math.cos(x * 0.0022 - t * 0.0006) * 12;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fillStyle = w.color;
+        ctx.fill();
+      }
+    }
+
+    function frame(ts) {
+      if (document.hidden || !heroInViewport || els.landingView.classList.contains("hidden")) {
+        heroBgRafId = null;
+        return;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      drawSilkWaves(ts);
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < -12) p.y = height + 12;
+        if (p.x < -12) p.x = width + 12;
+        if (p.x > width + 12) p.x = -12;
+
+        if (pointer.active) {
+          const dx = pointer.x - p.x;
+          const dy = pointer.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1 && dist < 165) {
+            const pull = (1 - dist / 165) * 0.025;
+            p.x += dx * pull;
+            p.y += dy * pull;
+
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(245, 208, 0, ${(1 - dist / 165) * 0.34})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 118) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(234, 231, 216, ${(1 - dist / 118) * 0.14})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 208, 0, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      heroBgRafId = requestAnimationFrame(frame);
+    }
+
+    heroBgStartLoop = () => {
+      if (heroBgRafId !== null || prefersReducedMotion() || !heroInViewport || els.landingView.classList.contains("hidden")) {
+        return;
+      }
+      heroBgRafId = requestAnimationFrame(frame);
+    };
+
+    hero.addEventListener("mousemove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+      if (els.heroSpotlight) {
+        els.heroSpotlight.style.setProperty("--hx", `${pointer.x}px`);
+        els.heroSpotlight.style.setProperty("--hy", `${pointer.y}px`);
+        els.heroSpotlight.style.setProperty("--hx-active", "1");
+      }
+    });
+
+    hero.addEventListener("mouseleave", () => {
+      pointer.active = false;
+      els.heroSpotlight?.style.setProperty("--hx-active", "0");
+    });
+
+    if ("IntersectionObserver" in window) {
+      const heroObs = new IntersectionObserver(
+        (entries) => {
+          heroInViewport = entries[0]?.isIntersecting ?? true;
+          if (heroInViewport) heroBgStartLoop();
+          else stopHeroBgAnimation();
+        },
+        { threshold: 0.05 }
+      );
+      heroObs.observe(hero);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) heroBgStartLoop();
+    });
+    window.addEventListener("resize", resizeCanvas);
+
+    resizeCanvas();
+    heroBgStartLoop();
+  }
+
+  function stopHeroVenueAutoplay() {
+    if (venueAutoTimer) {
+      clearInterval(venueAutoTimer);
+      venueAutoTimer = null;
+    }
+    els.venueProgressBar?.classList.remove("is-running");
+  }
+
+  function initHeroVenueCarousel() {
+    const track = els.venueTrack;
+    if (!track) return;
+
+    if (venueCarouselBound) {
+      venueStartAutoplay();
+      return;
+    }
+    venueCarouselBound = true;
+
+    const slides = Array.from(track.querySelectorAll(".venue-slide"));
+    const total = slides.length;
+    if (total < 2) return;
+
+    let currentIndex = 0;
+    let animCleanupTimer = null;
+    let touchStartX = null;
+
+    function restartProgressBar() {
+      const bar = els.venueProgressBar;
+      if (!bar || prefersReducedMotion() || venueAutoPaused) return;
+      bar.classList.remove("is-running");
+      void bar.offsetWidth;
+      bar.classList.add("is-running");
+    }
+
+    function clearTransitionClasses() {
+      if (animCleanupTimer) {
+        clearTimeout(animCleanupTimer);
+        animCleanupTimer = null;
+      }
+      slides.forEach((slide) => {
+        slide.classList.remove(
+          "is-entering-left",
+          "is-leaving-left",
+          "is-entering-right",
+          "is-leaving-right"
+        );
+      });
+    }
+
+    function updateUi(activeIdx) {
+      const dots = els.venueDots?.querySelectorAll(".venue-dot") || [];
+      dots.forEach((dot, idx) => {
+        const active = idx === activeIdx;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      if (els.venueCounter) {
+        els.venueCounter.textContent = `${activeIdx + 1} / ${total}`;
+      }
+      if (els.venueActiveLabel) {
+        els.venueActiveLabel.textContent = slides[activeIdx]?.dataset.venueName || "Club Highlights";
+      }
+    }
+
+    function goToSlide(targetIdx, direction = "left") {
+      const normalized = ((targetIdx % total) + total) % total;
+      if (normalized === currentIndex) return;
+
+      const outgoing = slides[currentIndex];
+      const incoming = slides[normalized];
+      const enterCls = direction === "right" ? "is-entering-right" : "is-entering-left";
+      const leaveCls = direction === "right" ? "is-leaving-right" : "is-leaving-left";
+
+      clearTransitionClasses();
+      outgoing.classList.remove("is-active");
+      incoming.classList.add("is-active");
+
+      if (!prefersReducedMotion()) {
+        outgoing.classList.add(leaveCls);
+        incoming.classList.add(enterCls);
+        void incoming.offsetWidth;
+        animCleanupTimer = setTimeout(() => {
+          outgoing.classList.remove(leaveCls);
+          incoming.classList.remove(enterCls);
+          animCleanupTimer = null;
+        }, 640);
+      }
+
+      currentIndex = normalized;
+      updateUi(currentIndex);
+    }
+
+    function nextSlide(resetTimer = false) {
+      goToSlide(currentIndex + 1, "left");
+      if (resetTimer) restartAutoplay();
+    }
+
+    function prevSlide() {
+      goToSlide(currentIndex - 1, "right");
+      restartAutoplay();
+    }
+
+    function restartAutoplay() {
+      stopHeroVenueAutoplay();
+      if (prefersReducedMotion() || venueAutoPaused || els.landingView.classList.contains("hidden")) {
+        return;
+      }
+      restartProgressBar();
+      venueAutoTimer = setInterval(() => {
+        if (document.hidden || venueAutoPaused || els.landingView.classList.contains("hidden")) return;
+        nextSlide(false);
+        restartProgressBar();
+      }, 2000);
+    }
+
+    venueStartAutoplay = restartAutoplay;
+
+    els.venueNextBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      nextSlide(true);
+    });
+    els.venuePrevBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      prevSlide();
+    });
+
+    els.venueDots?.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-venue-index]");
+      if (!dot) return;
+      e.stopPropagation();
+      const targetIdx = Number(dot.dataset.venueIndex);
+      if (Number.isNaN(targetIdx) || targetIdx === currentIndex) return;
+      const direction = targetIdx < currentIndex ? "right" : "left";
+      goToSlide(targetIdx, direction);
+      restartAutoplay();
+    });
+
+    const card = els.heroTiltCard;
+    card?.addEventListener("mouseenter", () => {
+      venueAutoPaused = true;
+      card.classList.add("is-paused");
+      els.venuePausedBadge?.classList.remove("hidden");
+    });
+    card?.addEventListener("mouseleave", () => {
+      venueAutoPaused = false;
+      card.classList.remove("is-paused");
+      els.venuePausedBadge?.classList.add("hidden");
+      restartAutoplay();
+    });
+    card?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextSlide(true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+    card?.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.touches?.[0]?.clientX ?? null;
+      },
+      { passive: true }
+    );
+    card?.addEventListener(
+      "touchend",
+      (e) => {
+        if (touchStartX === null) return;
+        const endX = e.changedTouches?.[0]?.clientX ?? touchStartX;
+        const diff = touchStartX - endX;
+        touchStartX = null;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) nextSlide(true);
+          else prevSlide();
+        }
+      },
+      { passive: true }
+    );
+
+    slides.forEach((slide, idx) => slide.classList.toggle("is-active", idx === 0));
+    updateUi(0);
+    restartAutoplay();
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function updateScrollProgress() {
+    if (!els.scrollProgressBar) return;
+    if (els.landingView.classList.contains("hidden")) {
+      els.scrollProgressBar.style.width = "0%";
+      return;
+    }
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+    els.scrollProgressBar.style.width = `${pct.toFixed(1)}%`;
+  }
+
+  function initHeroTilt() {
+    const card = els.heroTiltCard;
+    if (!card || heroTiltBound || prefersReducedMotion()) return;
+    heroTiltBound = true;
+
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const rotateY = (x * 10).toFixed(2);
+      const rotateX = (-y * 10).toFixed(2);
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  }
+
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+
+  let philosophyBound = false;
+  let sportsHudObserver = null;
+  let statsObserver = null;
+  let statsCounted = false;
+
+  let scrollChoreoBound = false;
+  let scrollChoreoRaf = null;
+  let smoothHorizontalX = 0;
+  let loadedSportsList = [];
+
+  function clamp01(val) {
+    return Math.max(0, Math.min(1, val));
+  }
+
+  function applyVideoScrollChoreography() {
+    scrollChoreoRaf = null;
+    if (els.landingView.classList.contains("hidden")) return;
+
+    const vh = window.innerHeight || 900;
+    const vw = window.innerWidth || 1440;
+    const reduced = prefersReducedMotion();
+    const isDesktopHorizontal = !reduced && vw > 980;
+
+    // 1. Hero parallax backdrop + rising warm-cream dome scrub (00:05 - 00:08)
+    const heroEl = els.heroSection;
+    if (heroEl) {
+      const heroBg = heroEl.querySelector(".hero-bg-photo");
+      const heroStage = heroEl.querySelector(".hero-stage");
+      const heroRect = heroEl.getBoundingClientRect();
+      const heroP = clamp01(-heroRect.top / Math.max(1, heroRect.height * 0.72));
+      if (!reduced) {
+        if (heroBg) {
+          heroBg.style.transform = `translate3d(0, ${(heroP * 68).toFixed(1)}px, 0) scale(${(1.06 + heroP * 0.08).toFixed(3)})`;
+        }
+        if (heroStage) {
+          heroStage.style.transform = `translate3d(0, ${(-heroP * 44).toFixed(1)}px, 0)`;
+          heroStage.style.opacity = String((1 - heroP * 0.55).toFixed(3));
+        }
+      } else {
+        if (heroBg) heroBg.style.transform = "";
+        if (heroStage) {
+          heroStage.style.transform = "";
+          heroStage.style.opacity = "";
+        }
+      }
+    }
+
+    // 2. Dome arch rise on viewport entry (00:07, 00:11, 00:21)
+    document.querySelectorAll("#landing-view .dome-arch").forEach((arch) => {
+      if (reduced) {
+        arch.style.transform = "";
+        return;
+      }
+      const r = arch.getBoundingClientRect();
+      const vis = clamp01((vh - r.top) / (vh * 0.65));
+      const sy = 0.5 + vis * 0.75;
+      arch.style.transformOrigin = "bottom center";
+      arch.style.transform = `scaleY(${sy.toFixed(3)})`;
+    });
+
+    // 3. Pinned Horizontal Sports Scroll Track (00:12 - 00:21 signature video sequence)
+    const runway = els.sportsRunway;
+    const stage = els.sportsStickyStage;
+    const track = els.publicSportsEditorial;
+    if (runway && stage && track) {
+      if (isDesktopHorizontal) {
+        const runwayRect = runway.getBoundingClientRect();
+        const span = Math.max(1, runway.offsetHeight - stage.offsetHeight);
+        const progress = clamp01(-runwayRect.top / span);
+        const maxShift = Math.max(0, track.scrollWidth - vw + 80);
+        const targetX = -maxShift * progress;
+        smoothHorizontalX += (targetX - smoothHorizontalX) * 0.24;
+        if (Math.abs(targetX - smoothHorizontalX) < 0.4) {
+          smoothHorizontalX = targetX;
+        } else {
+          scheduleScrollChoreo();
+        }
+        track.style.transform = `translate3d(${smoothHorizontalX.toFixed(1)}px, 0, 0)`;
+
+        // Scrub inset thumbnail drift & HUD clock
+        const insetShift = (progress - 0.5) * -36;
+        track.querySelectorAll(".sport-inset-thumb").forEach((thumb) => {
+          thumb.style.transform = `translate3d(${insetShift.toFixed(1)}px, 0, 0)`;
+        });
+
+        if (els.hudClockTime) {
+          els.hudClockTime.textContent = (progress * 2.58).toFixed(2);
+        }
+        if (els.hudProgressFill) {
+          els.hudProgressFill.style.width = `${Math.round(progress * 100)}%`;
+        }
+        if (loadedSportsList.length) {
+          const idx = Math.min(loadedSportsList.length - 1, Math.floor(progress * loadedSportsList.length));
+          const sp = loadedSportsList[idx];
+          if (sp) {
+            if (els.hudActiveSport) els.hudActiveSport.textContent = sp.sport_name.toUpperCase();
+            if (els.hudActiveCount) els.hudActiveCount.textContent = `${idx + 1} / ${loadedSportsList.length}`;
+            if (els.hudActiveMeta) {
+              els.hudActiveMeta.textContent = `${String(sp.category || "Arena").toUpperCase()} · ${String(sp.sport_type || "Sport").toUpperCase()} · ${sp.duration} MIN`;
+            }
+          }
+        }
+      } else {
+        track.style.transform = "";
+        if (els.hudClockTime) els.hudClockTime.textContent = "0.00";
+        if (els.hudProgressFill) els.hudProgressFill.style.width = "100%";
+      }
+    }
+
+    // 4. COMPETE tournament zoom (00:27 - 00:29)
+    const tourneyBg = document.querySelector("#tournaments .tourney-bg-photo");
+    const tourneyHeading = document.querySelector("#tournaments .tourney-giant-heading");
+    if (tourneyBg && !reduced) {
+      const tr = tourneyBg.parentElement.getBoundingClientRect();
+      const tp = clamp01((vh - tr.top) / (vh + tr.height));
+      tourneyBg.style.transform = `scale(${(1.14 - tp * 0.1).toFixed(3)})`;
+      if (tourneyHeading) {
+        tourneyHeading.style.transform = `translate3d(${((0.5 - tp) * 44).toFixed(1)}px, 0, 0)`;
+      }
+    }
+  }
+
+  function scheduleScrollChoreo() {
+    if (scrollChoreoRaf !== null) return;
+    scrollChoreoRaf = requestAnimationFrame(applyVideoScrollChoreography);
+  }
+
+  function initVideoScrollChoreography() {
+    if (!scrollChoreoBound) {
+      scrollChoreoBound = true;
+      window.addEventListener("scroll", scheduleScrollChoreo, { passive: true });
+      window.addEventListener("resize", scheduleScrollChoreo, { passive: true });
+    }
+    scheduleScrollChoreo();
+  }
+
+  function initPhilosophyInteractions() {
+    if (!els.philosophyRows || philosophyBound) return;
+    philosophyBound = true;
+
+    const activateRow = (row) => {
+      if (!row) return;
+      els.philosophyRows.querySelectorAll(".philosophy-row").forEach((r) => r.classList.remove("is-active"));
+      row.classList.add("is-active");
+      const imgUrl = row.dataset.philosophyImg;
+      const caption = row.dataset.philosophyLabel;
+      if (imgUrl && els.philosophyPreviewImg) els.philosophyPreviewImg.src = imgUrl;
+      if (caption && els.philosophyPreviewCaption) els.philosophyPreviewCaption.textContent = caption;
+    };
+
+    els.philosophyRows.addEventListener("mouseover", (e) => {
+      const row = e.target.closest(".philosophy-row");
+      if (row) activateRow(row);
+    });
+    els.philosophyRows.addEventListener("focusin", (e) => {
+      const row = e.target.closest(".philosophy-row");
+      if (row) activateRow(row);
+    });
+  }
+
+  function observeSportsHud() {
+    // Scroll telemetry now updates continuously in applyVideoScrollChoreography()
+  }
+
+  function runStatsCountUp() {
+    const numEls = document.querySelectorAll("#public-stats-grid [data-stat-target]");
+    if (!numEls.length) return;
+    if (statsCounted || prefersReducedMotion()) {
+      numEls.forEach((el) => {
+        el.textContent = el.dataset.statTarget || "0";
+      });
+      statsCounted = true;
+      return;
+    }
+
+    statsCounted = true;
+    const duration = 900;
+    const start = performance.now();
+
+    function tick(now) {
+      const elapsed = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      numEls.forEach((el) => {
+        const target = Number(el.dataset.statTarget || 0);
+        el.textContent = String(Math.round(target * eased));
+      });
+      if (elapsed < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        numEls.forEach((el) => {
+          el.textContent = el.dataset.statTarget || "0";
+        });
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function observeStatsCountUp() {
+    if (!els.publicStatsGrid) return;
+    if (!("IntersectionObserver" in window)) {
+      runStatsCountUp();
+      return;
+    }
+    if (statsObserver) statsObserver.disconnect();
+    statsObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          runStatsCountUp();
+          statsObserver.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    statsObserver.observe(els.publicStatsGrid);
+  }
+
   let revealObserver = null;
   function observeRevealElements() {
     const targets = document.querySelectorAll(
-      "#landing-view .info-card, #landing-view .feature-card, #landing-view .sport-photo-card, #landing-view .coach-card, #landing-view .plan-card, #landing-view .tourney-public-card, #landing-view .step-box, #landing-view .club-rules-box"
+      "#landing-view .philosophy-row, #landing-view .sport-editorial-item, #landing-view .coach-card, #landing-view .plan-card, #landing-view .tourney-public-card, #landing-view .schedule-card, #landing-view .faq-item"
     );
 
     if (!("IntersectionObserver" in window)) {
@@ -291,9 +972,60 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     });
   }
 
+  let publicScheduleData = [];
+  let publicScheduleSport = "ALL";
+
+  function updateLiveClubHoursBadge() {
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const isOpen = mins >= 330 && mins < 1320;
+    const text = isOpen
+      ? "Open Now · Closes 10:00 PM"
+      : "Opens 05:30 AM · Daily Access";
+    if (els.clubLiveHoursBadge) {
+      els.clubLiveHoursBadge.innerHTML = `<span class="live-pulse-dot"></span> ${text}`;
+      els.clubLiveHoursBadge.classList.toggle("is-closed", !isOpen);
+    }
+    if (els.footerOpenStatus) {
+      els.footerOpenStatus.innerHTML = `<span class="live-pulse-dot"></span> ${isOpen ? "Open Now · 05:30 AM – 10:00 PM" : "Daily Hours · 05:30 AM – 10:00 PM"}`;
+    }
+  }
+
+  function renderPublicSchedule() {
+    if (!els.publicScheduleGrid) return;
+    const rows =
+      publicScheduleSport === "ALL"
+        ? publicScheduleData
+        : publicScheduleData.filter((s) => s.sport_name === publicScheduleSport);
+
+    els.publicScheduleGrid.innerHTML = rows.length
+      ? rows
+          .map(
+            (s) => `
+            <article class="schedule-card" data-go-login="true" role="button" tabindex="0" aria-label="${escapeHtml(s.sport_name)} batch with ${escapeHtml(s.coach_name)} - Open login portal">
+              <div class="schedule-card-top">
+                <span class="badge badge-emerald">${escapeHtml(s.sport_name)}</span>
+                <span class="schedule-time-pill">${escapeHtml(s.session_time)}</span>
+              </div>
+              <h3>${escapeHtml(s.facility_name)}</h3>
+              <p>Coach ${escapeHtml(s.coach_name)} &middot; ${escapeHtml(s.duration)} mins</p>
+              <div class="schedule-card-foot">
+                <span>${escapeHtml(s.session_date)}</span>
+                <span>Join / Manage &rarr;</span>
+              </div>
+            </article>
+          `
+          )
+          .join("")
+      : `<div class="empty-state-box">No ${publicScheduleSport === "ALL" ? "" : escapeHtml(publicScheduleSport) + " "}batches scheduled in this slot. Click Book Trial Session to request one.</div>`;
+
+    observeRevealElements();
+  }
+
   async function loadPublicOverview() {
     if (!els.publicCoachesGrid) return;
     els.publicLiveError?.classList.add("hidden");
+    updateLiveClubHoursBadge();
 
     const COACH_FOCUS = {
       Tennis: "Serve, volley & hard-court match strategy",
@@ -303,6 +1035,24 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
       Badminton: "Footwork speed, smash mechanics & doubles",
     };
 
+    const PLAN_META = {
+      "Monthly Starter": {
+        tag: "Flexible Monthly",
+        popular: false,
+        perks: ["Daily hours access", "Locker room access"],
+      },
+      "Quarterly Athlete": {
+        tag: "Save 10% · ₹1,800/mo",
+        popular: false,
+        perks: ["Gear priority", "1 coach form check"],
+      },
+      "Annual Pro": {
+        tag: "Best Value · Save 25%",
+        popular: true,
+        perks: ["All-sport priority", "Free tournament pass", "Club jersey"],
+      },
+    };
+
     try {
       const pub = await clubService.getPublicOverview();
 
@@ -310,51 +1060,148 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
         els.publicClubMeta.textContent = `${pub.club.name} · ${pub.club.hours} · ${pub.club.address}`;
       }
 
+      if (els.publicSportsEditorial) {
+        const sports = pub.sports || [];
+        loadedSportsList = sports;
+        const introSlide = `
+          <div class="sport-track-intro">
+            <span class="mono-tag mono-yellow">[FIVE ARENAS &middot; ONE SYSTEM]</span>
+            <h2 class="display-xl">ANATOMY OF OUR SPORTS</h2>
+            <p class="editorial-lead">
+              Keep scrolling to glide horizontally across all five club sports, arenas, and coaching batches.
+            </p>
+          </div>
+        `;
+        const sportSlides = sports.length
+          ? sports
+              .map((sp, idx) => {
+                const num = String(idx + 1).padStart(2, "0");
+                const metaLine = `${String(sp.category || "Arena").toUpperCase()} · ${String(sp.sport_type || "Sport").toUpperCase()} · ${sp.duration} MIN`;
+                const insetSrc = getSportImage(sp.sport_name, "inset");
+                return `
+                <article class="sport-editorial-item sport-photo-card" data-sport-idx="${idx}" data-sport-name="${escapeHtml(sp.sport_name)}" data-sport-meta="${escapeHtml(metaLine)}" data-go-login="true" role="button" tabindex="0" aria-label="${escapeHtml(sp.sport_name)} - Login to portal">
+                  <div class="sport-editorial-media sport-photo-wrap">
+                    <img src="${escapeHtml(getSportImage(sp.sport_name))}" alt="${escapeHtml(sp.sport_name)} coaching arena" decoding="async" />
+                    <span class="card-hover-cta">Open Portal &rarr;</span>
+                    <div class="sport-inset-thumb" aria-hidden="true">
+                      <img src="${escapeHtml(insetSrc)}" alt="" decoding="async" />
+                    </div>
+                  </div>
+                  <div class="sport-editorial-copy sport-photo-body">
+                    <span class="mono-pill pill-yellow">[${num} &middot; ${escapeHtml(metaLine)}]</span>
+                    <h3>${escapeHtml(sp.sport_name).toUpperCase()}</h3>
+                    <p>${escapeHtml(sp.description || "Structured athletic coaching and venue access")}</p>
+                    <div class="sport-meta-row">
+                      <span>₹${Number(sp.fees || 0).toLocaleString()} / mo</span>
+                      <span>${escapeHtml(sp.duration)} mins</span>
+                    </div>
+                  </div>
+                </article>
+              `;
+              })
+              .join("")
+          : `<div class="empty-state-box">No sports disciplines published yet.</div>`;
+        const outroSlide = sports.length
+          ? `
+          <div class="sport-track-outro" data-go-login="true" role="button" tabindex="0" aria-label="Enter Club Portal">
+            <span class="mono-tag mono-yellow">[FINAL LINEUP]</span>
+            <div class="outro-score-pair"><span>0${sports.length}</span><span>READY</span></div>
+            <p class="editorial-lead">Every court, pool lane, and pitch synced live inside the Administration Portal.</p>
+            <span class="mono-tag mono-yellow">CLICK TO LOGIN &rarr;</span>
+          </div>
+        `
+          : "";
+        els.publicSportsEditorial.innerHTML = `${introSlide}${sportSlides}${outroSlide}`;
+        scheduleScrollChoreo();
+      }
+
+      if (pub.stats && els.publicStatsGrid) {
+        els.publicStatsGrid.querySelectorAll("[data-stat-key]").forEach((el) => {
+          const val = pub.stats[el.dataset.statKey];
+          if (val !== undefined && val !== null) {
+            el.dataset.statTarget = String(val);
+            if (statsCounted) el.textContent = String(val);
+          }
+        });
+      }
+      observeStatsCountUp();
+
+      publicScheduleData = pub.trainingSessions || [];
+      renderPublicSchedule();
+
       const coaches = pub.coaches || [];
       els.publicCoachesGrid.innerHTML = coaches.length
         ? coaches
-            .map(
-              (c) => `
+            .map((c) => {
+              const initials = String(c.name || "AA")
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0].toUpperCase())
+                .join("");
+              return `
               <article class="coach-card">
-                <img src="${escapeHtml(getSportImage(c.sport_name))}" alt="${escapeHtml(c.sport_name)} Coach ${escapeHtml(c.name)}" loading="lazy" decoding="async" />
+                <div class="coach-card-thumb-wrap">
+                  <img src="${escapeHtml(getSportImage(c.sport_name, "coach"))}" alt="${escapeHtml(c.sport_name)} Coach ${escapeHtml(c.name)}" decoding="async" />
+                  <span class="coach-monogram" aria-hidden="true">${escapeHtml(initials)}</span>
+                </div>
                 <div>
                   <strong>${escapeHtml(c.name)}</strong>
                   <span>${escapeHtml(c.sport_name)} Specialist &middot; ${escapeHtml(c.experience)} yrs exp</span>
                   <span>${escapeHtml(COACH_FOCUS[c.sport_name] || "Certified athletic training mentor")}</span>
                 </div>
               </article>
-            `
-            )
+            `;
+            })
             .join("")
         : `<div class="empty-state-box">No coach specialists published yet.</div>`;
 
       const plans = pub.membershipPlans || [];
       els.publicPlansGrid.innerHTML = plans.length
         ? plans
-            .map(
-              (p) => `
-              <article class="plan-card">
+            .map((p) => {
+              const meta = PLAN_META[p.plan_name] || {
+                tag: `${Math.max(1, Math.round(Number(p.duration) / 30))} Mo Plan`,
+                popular: false,
+                perks: ["Full club hours access"],
+              };
+              return `
+              <article class="plan-card ${meta.popular ? "is-popular" : ""}" data-go-login="true" role="button" tabindex="0" aria-label="${escapeHtml(p.plan_name)} - Login to portal">
                 <div>
-                  <strong>${escapeHtml(p.plan_name)}</strong>
-                  <span>${escapeHtml(p.duration)} days access &middot; ${escapeHtml(p.status)}</span>
+                  <div class="plan-title-row">
+                    <strong>${escapeHtml(p.plan_name)}</strong>
+                    <span class="plan-value-tag">${escapeHtml(meta.tag)}</span>
+                  </div>
+                  <span>${escapeHtml(p.duration)} days club access</span>
+                  <ul class="plan-perks-list">
+                    ${meta.perks.map((perk) => `<li>${escapeHtml(perk)}</li>`).join("")}
+                  </ul>
                 </div>
-                <div class="plan-price">₹${Number(p.fees).toLocaleString()}</div>
+                <div class="plan-right-meta">
+                  <div class="plan-price">₹${Number(p.fees).toLocaleString()}</div>
+                  <span class="plan-select-cta" aria-hidden="true">Select &rarr;</span>
+                </div>
               </article>
-            `
-            )
+            `;
+            })
             .join("")
-        : `<div class="empty-state-box">No active membership plans available.</div>`;
+        : `<div class="empty-state-box">No membership plans available.</div>`;
 
       const tourneys = pub.tournaments || [];
       els.publicTournamentsGrid.innerHTML = tourneys.length
         ? tourneys
             .map(
               (t) => `
-              <article class="tourney-public-card">
-                <span class="badge badge-emerald">${escapeHtml(t.sport_name)}</span>
-                <h4>${escapeHtml(t.tournament_name)}</h4>
-                <p>${escapeHtml(t.venue)} &middot; ${escapeHtml(t.start_date)} to ${escapeHtml(t.end_date)}</p>
-                <p><strong>Entry Fee:</strong> ₹${Number(t.entry_fee).toLocaleString()}</p>
+              <article class="tourney-public-card" data-go-login="true" role="button" tabindex="0" aria-label="${escapeHtml(t.tournament_name)} - Open login portal">
+                <div>
+                  <span class="mono-pill pill-yellow">${escapeHtml(t.sport_name)}</span>
+                  <h4>${escapeHtml(t.tournament_name)}</h4>
+                  <p>${escapeHtml(t.venue)} &middot; ${escapeHtml(t.start_date)} to ${escapeHtml(t.end_date)}</p>
+                </div>
+                <div style="text-align:right;">
+                  <strong style="color:var(--yellow);font-family:'Syne',sans-serif;">₹${Number(t.entry_fee).toLocaleString()}</strong>
+                  <span class="mono-tag" style="display:block;">Register &rarr;</span>
+                </div>
               </article>
             `
             )
@@ -366,6 +1213,9 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
       if (els.publicLiveError) {
         els.publicLiveError.textContent = err.message;
         els.publicLiveError.classList.remove("hidden");
+      }
+      if (els.publicScheduleGrid) {
+        els.publicScheduleGrid.innerHTML = `<div class="empty-state-box">Training schedule unavailable while backend is offline.</div>`;
       }
       els.publicCoachesGrid.innerHTML = `<div class="empty-state-box">Coach directory unavailable while backend is offline.</div>`;
       els.publicPlansGrid.innerHTML = `<div class="empty-state-box">Membership plans unavailable while backend is offline.</div>`;
@@ -410,7 +1260,6 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     if (!showTabs) {
       els.tabOverview.classList.add("hidden");
       els.tabTable.classList.add("hidden");
-      els.tabSchema.classList.add("hidden");
     }
   }
 
@@ -443,49 +1292,95 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     }
   }
 
+  const NAV_ICON_PATHS = {
+    overview: '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>',
+    Member: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>',
+    Staff: '<rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>',
+    Coach: '<circle cx="12" cy="8" r="4"></circle><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path>',
+    Sport: '<circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8"></path><path d="M3.6 15h16.8"></path>',
+    Membership: '<rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line>',
+    Member_Membership: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline>',
+    Facility: '<path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path>',
+    Equipment: '<path d="M6.5 6.5l11 11"></path><path d="M21 21l-1-1"></path><path d="M3 3l1 1"></path><path d="M18 22l4-4"></path><path d="M2 6l4-4"></path>',
+    Training_Session: '<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline>',
+    Session_Enrollment: '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>',
+    Attendance: '<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><polyline points="9 15 11 17 15 13"></polyline>',
+    Payment: '<line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>',
+    Tournament: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>',
+    Tournament_Registration: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line>',
+  };
+
+  function getNavIcon(key) {
+    const paths = NAV_ICON_PATHS[key] || NAV_ICON_PATHS.overview;
+    return `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  }
+
+  function syncSidebarToggleA11y() {
+    const collapsed = Boolean(els.dashShell?.classList.contains("is-sidebar-collapsed"));
+    if (els.dashSidebarDotsBtn) {
+      els.dashSidebarDotsBtn.setAttribute("aria-expanded", String(!collapsed));
+      els.dashSidebarDotsBtn.setAttribute(
+        "aria-label",
+        collapsed ? "Expand sidebar menu" : "Collapse sidebar to symbols"
+      );
+    }
+  }
+
+  function toggleDashSidebarCollapsed() {
+    if (!els.dashShell) return;
+    els.dashShell.classList.toggle("is-sidebar-collapsed");
+    syncSidebarToggleA11y();
+  }
+
+  function openDashDrawer() {
+    if (window.innerWidth <= 980) {
+      els.dashShell?.classList.remove("is-sidebar-collapsed");
+      syncSidebarToggleA11y();
+    }
+    els.dashSidebar?.classList.add("is-open");
+    els.dashSidebarBackdrop?.classList.remove("hidden");
+    els.dashMenuBtn?.setAttribute("aria-expanded", "true");
+  }
+
+  function closeDashDrawer() {
+    els.dashSidebar?.classList.remove("is-open");
+    els.dashSidebarBackdrop?.classList.add("hidden");
+    els.dashMenuBtn?.setAttribute("aria-expanded", "false");
+  }
+
   function renderSidebarNav() {
     if (!state.dashboard) return;
     const { schema, tables } = state.dashboard;
 
     const parts = [
-      `<div class="nav-band nav-band-yellow">
-        <button class="dash-nav-item is-top-band ${state.activeMode === "overview" ? "active" : ""}" data-nav-mode="overview" type="button">
-          <span>DASHBOARD</span>
+      `<div class="nav-band">
+        <button class="dash-nav-item is-top-band ${state.activeMode === "overview" ? "active" : ""}" data-nav-mode="overview" type="button" title="DASHBOARD (Home)" aria-label="DASHBOARD (Home)">
+          <span class="nav-item-main">${getNavIcon("overview")}<span>DASHBOARD</span></span>
           <span class="nav-count">Home</span>
         </button>
       </div>`,
     ];
 
     for (const group of GROUP_ORDER) {
-      const bandClass = GROUP_BANDS[group] || "nav-band-blue";
       const items = [];
       for (const [tableName, def] of Object.entries(schema)) {
         if (def.group !== group) continue;
         const count = tables[tableName]?.length ?? 0;
         const isActive = state.activeMode === "table" && state.activeTable === tableName;
         items.push(`
-          <button class="dash-nav-item ${isActive ? "active" : ""}" data-nav-table="${escapeHtml(tableName)}" type="button">
-            <span>${escapeHtml(def.label)}</span>
+          <button class="dash-nav-item ${isActive ? "active" : ""}" data-nav-table="${escapeHtml(tableName)}" type="button" title="${escapeHtml(def.label)} (${count})" aria-label="${escapeHtml(def.label)} (${count})">
+            <span class="nav-item-main">${getNavIcon(tableName)}<span>${escapeHtml(def.label)}</span></span>
             <span class="nav-count">${count}</span>
           </button>
         `);
       }
       parts.push(`
-        <div class="nav-band ${bandClass}">
+        <div class="nav-band">
           <div class="nav-band-header">${escapeHtml(group)}</div>
           ${items.join("")}
         </div>
       `);
     }
-
-    parts.push(`
-      <div class="nav-band nav-band-peach">
-        <button class="dash-nav-item is-top-band ${state.activeMode === "schema" ? "active" : ""}" data-nav-mode="schema" type="button">
-          <span>SQL SCHEMA</span>
-          <span class="nav-count">${Object.keys(schema).length}</span>
-        </button>
-      </div>
-    `);
 
     els.dashNav.innerHTML = parts.join("");
   }
@@ -496,6 +1391,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     state.showTimetable = false;
     els.tableSearch.value = "";
     els.tableFilterSelect.value = "ALL";
+    closeDashDrawer();
     renderSidebarNav();
     renderCurrentDashView();
   }
@@ -505,22 +1401,12 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
 
     els.tabOverview.classList.toggle("hidden", state.activeMode !== "overview");
     els.tabTable.classList.toggle("hidden", state.activeMode !== "table");
-    els.tabSchema.classList.toggle("hidden", state.activeMode !== "schema");
 
-    if (state.activeMode === "overview") {
+    if (state.activeMode === "overview" || !state.activeTable) {
       els.dashPageTitle.textContent = "ADMINISTRATION OVERVIEW";
       els.dashPageSubtitle.textContent = "Unified control across all club operations";
       els.dashTablePill.classList.add("hidden");
       renderOverview();
-      return;
-    }
-
-    if (state.activeMode === "schema") {
-      els.dashPageTitle.textContent = "RELATIONAL SQL SCHEMA EXPLORER";
-      els.dashPageSubtitle.textContent = "Inspect primary keys, foreign keys, and constraints across all 14 tables";
-      els.dashTablePill.textContent = "14 TABLES";
-      els.dashTablePill.classList.remove("hidden");
-      renderSchemaExplorer();
       return;
     }
 
@@ -546,11 +1432,17 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
 
   function renderOverview() {
     const { metrics, sportBreakdown, tables } = state.dashboard;
+    const paidSum = Number(metrics.paidRevenue || 0);
+    const pendingSum = (tables.Payment || [])
+      .filter((p) => p.payment_status !== "Paid")
+      .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+    const totalBilled = paidSum + pendingSum;
+    const collectionPct = totalBilled > 0 ? Math.round((paidSum / totalBilled) * 100) : 100;
 
     const kpis = [
       { label: "Total Club Members", value: metrics.totalMembers || 0, foot: `${metrics.activeSubscriptions || 0} active subscriptions`, table: "Member" },
       { label: "Staff & Coaches", value: metrics.totalStaffAndCoaches || 0, foot: `${metrics.totalCoaches || 0} specialized coaches`, table: "Coach" },
-      { label: "Paid Revenue", value: `₹${Number(metrics.paidRevenue || 0).toLocaleString()}`, foot: `${metrics.pendingPayments || 0} pending payment(s)`, table: "Payment" },
+      { label: "Paid Revenue", value: `₹${paidSum.toLocaleString()}`, foot: `${collectionPct}% collected · ${metrics.pendingPayments || 0} pending`, table: "Payment", progress: collectionPct },
       { label: "Training Sessions", value: metrics.totalSessions || 0, foot: `${metrics.presentAttendance || 0}/${metrics.totalAttendance || 0} attendance present`, table: "Training_Session" },
       { label: "Facilities & Gear", value: `${metrics.totalFacilities || 0} Venues`, foot: `${metrics.totalEquipmentUnits || 0} total equipment units`, table: "Equipment" },
       { label: "Active Tournaments", value: metrics.totalTournaments || 0, foot: `${tables.Tournament_Registration?.length || 0} team/player entries`, table: "Tournament" },
@@ -560,9 +1452,13 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
       .map(
         (k) => `
         <button class="kpi-card" data-jump-table="${escapeHtml(k.table)}" type="button">
-          <span class="kpi-label">${escapeHtml(k.label)}</span>
+          <div class="kpi-head-row">
+            <span class="kpi-label">${escapeHtml(k.label)}</span>
+            <span class="kpi-icon">${getNavIcon(k.table)}</span>
+          </div>
           <strong class="kpi-value">${escapeHtml(k.value)}</strong>
           <span class="kpi-foot">${escapeHtml(k.foot)}</span>
+          ${typeof k.progress === "number" ? `<div class="kpi-progress-track" aria-hidden="true"><div class="kpi-progress-fill" style="width: ${k.progress}%"></div></div>` : ""}
         </button>
       `
       )
@@ -575,7 +1471,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
             .map(
               (sp) => `
               <button class="dash-sport-card" data-jump-table="Sport" type="button">
-                <img src="${escapeHtml(getSportImage(sp.sport_name))}" alt="${escapeHtml(sp.sport_name)}" loading="lazy" />
+                <img src="${escapeHtml(getSportImage(sp.sport_name, "venue"))}" alt="${escapeHtml(sp.sport_name)}" loading="lazy" />
                 <div class="dash-sport-card-body">
                   <strong>${escapeHtml(sp.sport_name)}</strong>
                   <span>₹${Number(sp.fees).toLocaleString()} &middot; ${escapeHtml(sp.duration)} min &middot; ${escapeHtml(sp.category)}</span>
@@ -816,8 +1712,6 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
 
     els.tableSummaryBar.innerHTML = `
       <span>Showing <strong>${filtered.length}</strong> of <strong>${total}</strong> record(s)</span>
-      <span>&middot;</span>
-      <span>Primary Key: <code>${escapeHtml(def.pk)}</code></span>
     `;
 
     const isTimetableMode = tableName === "Training_Session" && state.showTimetable;
@@ -1008,7 +1902,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
       return `
         <td>
           <div class="sport-inline-cell">
-            <img class="sport-inline-thumb" src="${escapeHtml(getSportImage(val))}" alt="${escapeHtml(val)}" />
+            <img class="sport-inline-thumb" src="${escapeHtml(getSportImage(val, "inset"))}" alt="${escapeHtml(val)}" />
             <strong>${escapeHtml(val)}</strong>
           </div>
         </td>
@@ -1022,39 +1916,17 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     return `<td>${escapeHtml(val)}</td>`;
   }
 
-  function renderSchemaExplorer() {
-    const { schema, tables } = state.dashboard;
-    els.schemaCardsGrid.innerHTML = Object.entries(schema)
-      .map(([tableName, def]) => {
-        const count = tables[tableName]?.length ?? 0;
-        const cols = [
-          `<li><span>${escapeHtml(def.pk)}</span><span class="schema-key">PK INT</span></li>`,
-          ...def.fields.map((f) => {
-            const tag = f.type === "fk" ? `FK &rarr; ${escapeHtml(f.refTable)}` : escapeHtml(f.type.toUpperCase());
-            return `<li><span>${escapeHtml(f.name)}</span><span class="schema-key">${tag}</span></li>`;
-          }),
-        ].join("");
-
-        return `
-          <article class="schema-card">
-            <div class="schema-card-head">
-              <h3>${escapeHtml(tableName)}</h3>
-              <span class="badge badge-emerald">${count} rows</span>
-            </div>
-            <ul class="schema-cols">${cols}</ul>
-            <button class="btn btn-outline btn-sm" data-jump-table="${escapeHtml(tableName)}" type="button">
-              Open ${escapeHtml(def.label)} &rarr;
-            </button>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
   function showModalPanel(panelEl) {
     els.modalBackdrop.classList.remove("hidden");
-    [els.recordModal, els.confirmModal, els.receiptModal, els.rollcallModal, els.memberProfileModal].forEach((m) => {
-      m.classList.toggle("hidden", m !== panelEl);
+    [
+      els.recordModal,
+      els.confirmModal,
+      els.receiptModal,
+      els.rollcallModal,
+      els.memberProfileModal,
+      els.trialModal,
+    ].forEach((m) => {
+      m?.classList.toggle("hidden", m !== panelEl);
     });
   }
 
@@ -1062,6 +1934,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     els.modalBackdrop.classList.add("hidden");
     els.recordFormError.classList.add("hidden");
     els.rollcallError.classList.add("hidden");
+    els.trialFormError?.classList.add("hidden");
     state.pendingDelete = null;
   }
 
@@ -1460,11 +2333,93 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     });
   });
 
-  [els.landingLoginBtn, els.heroLoginBtn, els.footerLoginBtn].forEach((btn) => {
+  [els.landingLoginBtn, els.heroLoginBtn, els.footerLoginBtn, els.hudLoginBtn, els.tourneyLoginBtn].forEach((btn) => {
     btn?.addEventListener("click", () => {
       showLoginError("");
       navigate("/login");
     });
+  });
+
+  function openTrialModal() {
+    els.trialForm?.reset();
+    els.trialFormError?.classList.add("hidden");
+    els.trialConfirmBox?.classList.add("hidden");
+    showModalPanel(els.trialModal);
+  }
+
+  els.openTrialBtn?.addEventListener("click", openTrialModal);
+  els.membershipTrialBtn?.addEventListener("click", openTrialModal);
+  els.footerTrialBtn?.addEventListener("click", openTrialModal);
+
+  els.trialForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    els.trialFormError?.classList.add("hidden");
+    els.trialConfirmBox?.classList.add("hidden");
+
+    const name = els.trialName?.value.trim() || "";
+    const phone = els.trialPhone?.value.trim() || "";
+    const sport = els.trialSport?.value || "Tennis";
+    const slot = els.trialSlot?.value || "Evening";
+
+    if (name.length < 2) {
+      els.trialFormError.textContent = "Please enter your full name (at least 2 characters).";
+      els.trialFormError.classList.remove("hidden");
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      els.trialFormError.textContent = "Please enter a valid 10-digit mobile number.";
+      els.trialFormError.classList.remove("hidden");
+      return;
+    }
+
+    const refCode = `TRIAL-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    els.trialConfirmBox.innerHTML = `<strong>Pass Request Confirmed (${escapeHtml(refCode)})</strong><br />We reserved a ${escapeHtml(sport)} trial walkthrough for <strong>${escapeHtml(name)}</strong> (${escapeHtml(slot)}). Front desk will call ${escapeHtml(phone)}.`;
+    els.trialConfirmBox.classList.remove("hidden");
+    showToast(`Trial request ${refCode} ready for ${name}`);
+  });
+
+  els.publicScheduleFilters?.addEventListener("click", (e) => {
+    const pill = e.target.closest("[data-schedule-sport]");
+    if (!pill) return;
+    publicScheduleSport = pill.dataset.scheduleSport || "ALL";
+    els.publicScheduleFilters.querySelectorAll(".schedule-pill").forEach((btn) => {
+      const active = btn === pill;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    renderPublicSchedule();
+  });
+
+  document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".faq-item");
+      const willOpen = !item.classList.contains("is-open");
+      document.querySelectorAll(".faq-item.is-open").forEach((openItem) => {
+        openItem.classList.remove("is-open");
+        openItem.querySelector(".faq-trigger")?.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  els.landingView?.addEventListener("click", (e) => {
+    if (e.target.closest(".venue-carousel-footer")) return;
+    const target = e.target.closest("[data-go-login='true']");
+    if (!target) return;
+    showLoginError("");
+    navigate("/login");
+  });
+
+  els.landingView?.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const target = e.target.closest("[data-go-login='true']");
+    if (!target) return;
+    e.preventDefault();
+    showLoginError("");
+    navigate("/login");
   });
 
   els.notfoundHomeBtn?.addEventListener("click", () => navigate("/"));
@@ -1476,18 +2431,62 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     }
   });
 
+  els.toastClose?.addEventListener("click", () => {
+    els.toast.classList.add("hidden");
+    clearTimeout(showToast._timer);
+  });
+
+  syncSidebarToggleA11y();
+  els.dashSidebarDotsBtn?.addEventListener("click", toggleDashSidebarCollapsed);
+  els.dashMenuBtn?.addEventListener("click", openDashDrawer);
+  els.dashSidebarClose?.addEventListener("click", closeDashDrawer);
+  els.dashSidebarBackdrop?.addEventListener("click", closeDashDrawer);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeDashDrawer();
+      if (!els.modalBackdrop.classList.contains("hidden")) closeModal();
+    }
+  });
+
   els.togglePasswordBtn?.addEventListener("click", () => {
     const isPassword = els.loginPassword.type === "password";
     els.loginPassword.type = isPassword ? "text" : "password";
     els.togglePasswordBtn.textContent = isPassword ? "Hide" : "Show";
+    els.togglePasswordBtn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+  });
+
+  const updateCapsLockState = (e) => {
+    if (!els.capsLockHint || typeof e.getModifierState !== "function") return;
+    els.capsLockHint.classList.toggle("hidden", !e.getModifierState("CapsLock"));
+  };
+  els.loginPassword?.addEventListener("keyup", updateCapsLockState);
+  els.loginPassword?.addEventListener("keydown", updateCapsLockState);
+
+  [els.loginEmail, els.loginPassword].forEach((inputEl) => {
+    inputEl?.addEventListener("input", () => inputEl.classList.remove("is-invalid"));
   });
 
   els.loginForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     showLoginError("");
+    els.loginEmail?.classList.remove("is-invalid");
+    els.loginPassword?.classList.remove("is-invalid");
 
     const email = els.loginEmail.value.trim();
     const password = els.loginPassword.value;
+
+    if (!email || !password) {
+      if (!email) els.loginEmail?.classList.add("is-invalid");
+      if (!password) els.loginPassword?.classList.add("is-invalid");
+      showLoginError("Please enter both email address and password.");
+      if (els.loginCard) {
+        els.loginCard.classList.remove("is-shake");
+        void els.loginCard.offsetWidth;
+        els.loginCard.classList.add("is-shake");
+      }
+      return;
+    }
 
     els.loginSubmitBtn.disabled = true;
     els.loginSubmitBtn.textContent = "Signing in...";
@@ -1500,7 +2499,13 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
       state.activeTable = null;
       navigate("/dashboard");
     } catch (err) {
+      els.loginPassword?.classList.add("is-invalid");
       showLoginError(err.message);
+      if (els.loginCard) {
+        els.loginCard.classList.remove("is-shake");
+        void els.loginCard.offsetWidth;
+        els.loginCard.classList.add("is-shake");
+      }
     } finally {
       els.loginSubmitBtn.disabled = false;
       els.loginSubmitBtn.textContent = "Sign In to Dashboard";
