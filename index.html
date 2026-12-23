@@ -742,7 +742,7 @@
                   <span class="brand-emblem-tag" data-logo-label>Sport Club</span>
                 </span>
               </button>
-              <h1>Login</h1>
+              <h1 id="login-card-title">Login</h1>
             </div>
 
             <form id="login-form" novalidate>
@@ -752,7 +752,7 @@
                   id="login-email"
                   name="email"
                   type="email"
-                  placeholder="admin@sportclub.com"
+                  placeholder="Enter email address"
                   autocomplete="username"
                   required
                 />
@@ -786,8 +786,17 @@
               <div id="login-error" class="alert-error hidden" role="alert"></div>
 
               <button id="login-submit-btn" class="btn btn-yellow btn-block btn-lg" type="submit">
-                Sign In to Dashboard
+                Login
               </button>
+
+              <div class="login-oauth-divider" aria-hidden="true">
+                <span>OR</span>
+              </div>
+
+              <div id="google-signin-section" class="google-signin-section">
+                <div id="google-signin-btn" class="google-btn-slot"></div>
+                <p id="google-auth-status" class="google-auth-hint"></p>
+              </div>
             </form>
           </div>
         </main>
@@ -1032,6 +1041,9 @@
                 </div>
               </div>
             </div>
+
+            <!-- Single-Member Personal Portal (Member role only) -->
+            <div id="tab-member-portal" class="dash-tab hidden"></div>
           </main>
         </div>
       </div>

@@ -24,6 +24,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
   const state = {
     session: getStoredSession(),
     dashboard: null,
+    memberDashboard: null,
     activeMode: "overview",
     activeTable: null,
     modalMode: "add",
@@ -88,6 +89,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     notfoundBackBtn: document.getElementById("notfound-back-btn"),
 
     loginModeLabel: document.getElementById("login-mode-label"),
+    loginCardTitle: document.getElementById("login-card-title"),
     loginCard: document.querySelector(".login-card"),
     loginForm: document.getElementById("login-form"),
     loginEmail: document.getElementById("login-email"),
@@ -97,6 +99,8 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     rememberMe: document.getElementById("remember-me"),
     loginError: document.getElementById("login-error"),
     loginSubmitBtn: document.getElementById("login-submit-btn"),
+    googleSigninBtn: document.getElementById("google-signin-btn"),
+    googleAuthStatus: document.getElementById("google-auth-status"),
 
     dashShell: document.getElementById("dash-shell"),
     dashSidebar: document.getElementById("dash-sidebar"),
@@ -125,6 +129,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
 
     tabOverview: document.getElementById("tab-overview"),
     tabTable: document.getElementById("tab-table"),
+    tabMemberPortal: document.getElementById("tab-member-portal"),
 
     overviewKpis: document.getElementById("overview-kpis"),
     overviewSportsStrip: document.getElementById("overview-sports-strip"),
@@ -296,11 +301,15 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
 
     if (cleanPath === "/login") {
       showView("login");
+      initGoogleSignIn();
       return;
     }
 
     if (cleanPath === "/dashboard") {
-      const currentSession = getStoredSession();
+      let currentSession = getStoredSession();
+      if (currentSession?.needsRefresh) {
+        currentSession = await authService.restoreSession();
+      }
       if (!currentSession?.token) {
         state.session = null;
         navigate("/login", { replace: true });
@@ -1260,7 +1269,334 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     if (!showTabs) {
       els.tabOverview.classList.add("hidden");
       els.tabTable.classList.add("hidden");
+      els.tabMemberPortal?.classList.add("hidden");
     }
+  }
+
+  let googleScriptPromise = null;
+  let googleInitialized = false;
+
+  function loadGoogleIdentityScript() {
+    if (window.google?.accounts?.id) return Promise.resolve();
+    if (googleScriptPromise) return googleScriptPromise;
+    googleScriptPromise = new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+      if (existing) {
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => reject(new Error("Failed to load Google Sign-In script.")), {
+          once: true,
+        });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Unable to load Google Identity Services SDK."));
+      document.head.appendChild(script);
+    });
+    return googleScriptPromise;
+  }
+
+  async function handleGoogleCredentialResponse(response) {
+    showLoginError("");
+    if (!response || !response.credential) {
+      showLoginError("Google Sign-In was cancelled or did not return an ID token.");
+      return;
+    }
+    if (els.googleAuthStatus) {
+      els.googleAuthStatus.textContent = "Verifying Google credentials...";
+    }
+    try {
+      const session = await authService.loginWithGoogle(response.credential, els.rememberMe?.checked ?? true);
+      state.session = session;
+      showToast(`Signed in via Google as ${session.user.name}`);
+      state.activeMode = "overview";
+      state.activeTable = null;
+      navigate("/dashboard");
+    } catch (err) {
+      showLoginError(err.message || "Google authentication failed.");
+      if (els.googleAuthStatus) els.googleAuthStatus.textContent = "";
+    }
+  }
+
+  async function initGoogleSignIn() {
+    if (!els.googleSigninBtn) return;
+
+    const clientId = API_CONFIG.googleClientId;
+    if (!clientId) {
+      els.googleSigninBtn.innerHTML = "";
+      if (els.googleAuthStatus) {
+        els.googleAuthStatus.textContent = "Google Sign-In requires VITE_GOOGLE_CLIENT_ID in .env.";
+      }
+      return;
+    }
+
+    if (API_CONFIG.enableSeedData) {
+      els.googleSigninBtn.innerHTML = "";
+      if (els.googleAuthStatus) {
+        els.googleAuthStatus.textContent =
+          "Switch VITE_ENABLE_SEED_DATA=false to sign in with Google against Django.";
+      }
+      return;
+    }
+
+    try {
+      if (els.googleAuthStatus) els.googleAuthStatus.textContent = "Loading Google Sign-In...";
+      await loadGoogleIdentityScript();
+      if (!window.google?.accounts?.id) {
+        throw new Error("Google Identity Services is unavailable.");
+      }
+      if (!googleInitialized) {
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: handleGoogleCredentialResponse,
+          cancel_on_tap_outside: true,
+        });
+        googleInitialized = true;
+      }
+      els.googleSigninBtn.innerHTML = "";
+      const slotWidth = els.googleSigninBtn.parentElement?.clientWidth || 310;
+      const btnWidth = Math.min(310, Math.max(220, Math.floor(slotWidth - 4)));
+      window.google.accounts.id.renderButton(els.googleSigninBtn, {
+        theme: "filled_black",
+        size: "large",
+        width: btnWidth,
+        text: "continue_with",
+        shape: "rectangular",
+      });
+      if (els.googleAuthStatus) els.googleAuthStatus.textContent = "";
+    } catch (err) {
+      if (els.googleAuthStatus) {
+        els.googleAuthStatus.textContent = err.message || "Google Sign-In unavailable offline.";
+      }
+    }
+  }
+
+  function openSelfProfileModal(mode = "edit") {
+    const member = state.memberDashboard?.member;
+    state.modalMode = mode === "complete" ? "self-complete" : "self-edit";
+    state.editingId = member?.member_id || null;
+    els.recordModalTitle.textContent = mode === "complete" ? "Complete Your Member Profile" : "Edit My Profile Details";
+    els.recordSubmitBtn.textContent = mode === "complete" ? "Save Profile" : "Update My Profile";
+    els.recordFormError.classList.add("hidden");
+    els.recordFormError.textContent = "";
+
+    const fields = [
+      { name: "name", label: "Full Name", type: "text", max: 50, required: true, val: member?.name || state.session?.user?.name || "" },
+      { name: "age", label: "Age", type: "number", min: 1, required: true, val: member?.age ?? "" },
+      { name: "gender", label: "Gender", type: "select", options: ["Male", "Female", "Other"], required: true, val: member?.gender || "Male" },
+      { name: "phone", label: "Phone Number", type: "text", max: 15, required: true, val: member?.phone || "" },
+      { name: "address", label: "Address", type: "text", max: 100, required: true, fullSpan: true, val: member?.address || "" },
+    ];
+
+    els.recordFormFields.innerHTML = fields
+      .map((f) => {
+        const full = f.fullSpan ? "full-span" : "";
+        if (f.type === "select") {
+          const opts = f.options
+            .map((opt) => `<option value="${escapeHtml(opt)}" ${String(f.val) === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`)
+            .join("");
+          return `<div class="form-group ${full}"><label for="field-${f.name}">${f.label} *</label><select id="field-${f.name}" name="${f.name}" required>${opts}</select></div>`;
+        }
+        return `<div class="form-group ${full}"><label for="field-${f.name}">${f.label} *</label><input id="field-${f.name}" name="${f.name}" type="${f.type}" ${f.min ? `min="${f.min}"` : ""} ${f.max ? `maxlength="${f.max}"` : ""} value="${escapeHtml(f.val)}" required /></div>`;
+      })
+      .join("");
+
+    showModalPanel(els.recordModal);
+  }
+
+  function renderMemberPortal() {
+    const portal = els.tabMemberPortal;
+    if (!portal || !state.memberDashboard) return;
+
+    els.tabOverview.classList.add("hidden");
+    els.tabTable.classList.add("hidden");
+    portal.classList.remove("hidden");
+
+    const { profile_complete: profileComplete, member, summary, memberships, payments, enrollments, attendance, tournamentRegistrations } = state.memberDashboard;
+
+    if (!profileComplete || !member) {
+      els.dashPageTitle.textContent = "MY MEMBER PORTAL";
+      els.dashPageSubtitle.textContent = `Signed in as ${state.session?.user?.email || ""}`;
+      els.dashTablePill.classList.add("hidden");
+      portal.innerHTML = `
+        <div class="panel">
+          <div class="member-portal-hero">
+            <div>
+              <span class="member-portal-id-badge">NEW MEMBER ACCOUNT</span>
+              <h2>Welcome, ${escapeHtml(state.session?.user?.name || "Athlete")}</h2>
+              <p class="muted-note">Complete your personal club profile to link your Member record.</p>
+            </div>
+            <button id="member-complete-profile-btn" class="btn btn-yellow" type="button">Complete My Profile</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    els.dashPageTitle.textContent = "MY MEMBER PORTAL";
+    els.dashPageSubtitle.textContent = `Personal dashboard for Member #${member.member_id} — ${member.name}`;
+    els.dashTablePill.textContent = `MEMBER #${member.member_id}`;
+    els.dashTablePill.classList.remove("hidden");
+
+    portal.innerHTML = `
+      <div class="member-portal-hero">
+        <div>
+          <span class="member-portal-id-badge">MEMBER ID #${escapeHtml(member.member_id)}</span>
+          <h2>${escapeHtml(member.name)}</h2>
+          <div class="member-portal-meta">
+            <span><strong>Age:</strong> ${escapeHtml(member.age)} yrs</span>
+            <span><strong>Gender:</strong> ${escapeHtml(member.gender)}</span>
+            <span><strong>Phone:</strong> ${escapeHtml(member.phone)}</span>
+            <span><strong>Email:</strong> ${escapeHtml(member.email || "—")}</span>
+            <span><strong>Address:</strong> ${escapeHtml(member.address)}</span>
+          </div>
+        </div>
+        <button id="member-self-edit-btn" class="btn btn-yellow btn-sm" type="button">Edit My Profile</button>
+      </div>
+
+      <div class="kpi-grid member-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-head-row"><span class="kpi-label">Active Memberships</span></div>
+          <strong class="kpi-value">${escapeHtml(summary.activePlans || 0)}</strong>
+          <span class="kpi-foot">${memberships.length} total plan record(s)</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head-row"><span class="kpi-label">Total Fees Paid</span></div>
+          <strong class="kpi-value">₹${Number(summary.totalPaid || 0).toLocaleString()}</strong>
+          <span class="kpi-foot">${escapeHtml(summary.pendingPayments || 0)} pending payment(s)</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head-row"><span class="kpi-label">Training Sessions</span></div>
+          <strong class="kpi-value">${escapeHtml(summary.sessionsEnrolled || 0)}</strong>
+          <span class="kpi-foot">Enrolled coaching batches</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head-row"><span class="kpi-label">My Attendance</span></div>
+          <strong class="kpi-value">${escapeHtml(summary.attendancePresent || 0)} / ${escapeHtml(summary.attendanceTotal || 0)}</strong>
+          <span class="kpi-foot">${escapeHtml(summary.tournamentsJoined || 0)} tournament entries</span>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>My Membership Subscriptions (${memberships.length})</h2>
+          </div>
+          <div class="stack-list">
+            ${
+              memberships.length
+                ? memberships
+                    .map(
+                      (s) => `
+                  <div class="stack-item">
+                    <strong>${escapeHtml(s.plan_name)} &mdash; ₹${Number(s.amount).toLocaleString()}</strong>
+                    <span>${escapeHtml(s.joining_date)} to ${escapeHtml(s.expiry_date)} &middot; <span class="badge ${statusBadgeClass(s.status)}">${escapeHtml(s.status)}</span></span>
+                  </div>
+                `
+                    )
+                    .join("")
+                : `<div class="empty-state-box">No membership subscriptions assigned to your account yet.</div>`
+            }
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>My Payments &amp; Receipts (${payments.length})</h2>
+          </div>
+          <div class="stack-list">
+            ${
+              payments.length
+                ? payments
+                    .map(
+                      (p) => `
+                  <div class="stack-item" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                    <div>
+                      <strong>${escapeHtml(p.receipt_no)} &mdash; ₹${Number(p.amount).toLocaleString()}</strong>
+                      <span>${escapeHtml(p.payment_date)} &middot; ${escapeHtml(p.payment_mode)} &middot; <span class="badge ${statusBadgeClass(p.payment_status)}">${escapeHtml(p.payment_status)}</span></span>
+                    </div>
+                    <button class="btn btn-outline btn-sm" data-member-receipt-id="${escapeHtml(p.payment_id)}" type="button">Receipt</button>
+                  </div>
+                `
+                    )
+                    .join("")
+                : `<div class="empty-state-box">No payment records found for your account.</div>`
+            }
+          </div>
+        </section>
+      </div>
+
+      <div class="overview-grid overview-grid-3">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>My Training Sessions (${enrollments.length})</h2>
+          </div>
+          <div class="stack-list">
+            ${
+              enrollments.length
+                ? enrollments
+                    .map(
+                      (e) => `
+                  <div class="stack-item">
+                    <strong>${escapeHtml(e.sport_name)} &middot; ${escapeHtml(e.coach_name)}</strong>
+                    <span>${escapeHtml(e.session_date)} ${escapeHtml(e.session_time)} &middot; ${escapeHtml(e.facility_name)} &middot; ${escapeHtml(e.status)} (${escapeHtml(e.payment_status)})</span>
+                  </div>
+                `
+                    )
+                    .join("")
+                : `<div class="empty-state-box">No session enrollments yet.</div>`
+            }
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>My Attendance Log (${attendance.length})</h2>
+          </div>
+          <div class="stack-list">
+            ${
+              attendance.length
+                ? attendance
+                    .map(
+                      (a) => `
+                  <div class="stack-item">
+                    <strong>${escapeHtml(a.attendance_date)} &middot; ${escapeHtml(a.sport_name)}</strong>
+                    <span><span class="badge ${statusBadgeClass(a.status)}">${escapeHtml(a.status)}</span> ${a.check_in_time ? `&middot; In: ${escapeHtml(a.check_in_time)}` : ""} ${a.remarks ? `&middot; ${escapeHtml(a.remarks)}` : ""}</span>
+                  </div>
+                `
+                    )
+                    .join("")
+                : `<div class="empty-state-box">No attendance records logged yet.</div>`
+            }
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>My Tournaments (${tournamentRegistrations.length})</h2>
+          </div>
+          <div class="stack-list">
+            ${
+              tournamentRegistrations.length
+                ? tournamentRegistrations
+                    .map(
+                      (t) => `
+                  <div class="stack-item">
+                    <strong>${escapeHtml(t.tournament_name)} (${escapeHtml(t.sport_name)})</strong>
+                    <span>Team: ${escapeHtml(t.team_name || "Solo")} &middot; ${escapeHtml(t.venue)} &middot; ${escapeHtml(t.result || "Scheduled")}</span>
+                  </div>
+                `
+                    )
+                    .join("")
+                : `<div class="empty-state-box">No tournament registrations yet.</div>`
+            }
+          </div>
+        </section>
+      </div>
+    `;
   }
 
   async function loadDashboard() {
@@ -1274,12 +1610,33 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
 
     const isSeed = clubService.isSeedMode();
     els.dashModeBadge?.classList.toggle("hidden", !isSeed);
+
+    if (user.is_admin === false) {
+      els.dashShell?.classList.add("is-member-portal");
+      els.resetSeedBtn?.classList.add("hidden");
+      setDashLoading(true, "");
+      try {
+        state.memberDashboard = await clubService.getMyMemberDashboard(user.member_id);
+        setDashLoading(false, "");
+        renderMemberPortal();
+      } catch (err) {
+        if (err.code === "UNAUTHORIZED") return;
+        setDashLoading(false, err.message || "Unable to load your member portal.");
+      }
+      return;
+    }
+
+    els.dashShell?.classList.remove("is-member-portal");
+    els.tabMemberPortal?.classList.add("hidden");
     els.resetSeedBtn?.classList.toggle("hidden", !isSeed);
 
     setDashLoading(true, "");
 
     try {
       state.dashboard = await clubService.getDashboard();
+      Object.values(state.dashboard?.schema || {}).forEach((tableDef) => {
+        if (tableDef && !Array.isArray(tableDef.fields)) tableDef.fields = [];
+      });
       if (els.sidebarMemberQuota) {
         els.sidebarMemberQuota.textContent = `${state.dashboard.tables.Member?.length || 0} / 100`;
       }
@@ -1550,11 +1907,11 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
   }
 
   function getFilterField(def) {
-    return def.fields.find((f) => ["status", "payment_status", "category", "gender", "equipment_condition"].includes(f.name));
+    return (def?.fields || []).find((f) => ["status", "payment_status", "category", "gender", "equipment_condition"].includes(f.name));
   }
 
   function setupTableFilter() {
-    const def = state.dashboard.schema[state.activeTable];
+    const def = state.dashboard?.schema?.[state.activeTable];
     const filterField = getFilterField(def);
     if (!filterField || !filterField.options) {
       els.tableFilterSelect.classList.add("hidden");
@@ -1966,10 +2323,10 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     showModalPanel(els.confirmModal);
   }
 
-  function openReceiptModal(paymentId) {
-    const payment = (state.dashboard.tables.Payment || []).find((p) => p.payment_id === paymentId);
+  function openReceiptModal(paymentId, customMember = null, customPayment = null) {
+    const payment = customPayment || (state.dashboard?.tables?.Payment || []).find((p) => p.payment_id === paymentId);
     if (!payment) return;
-    const member = (state.dashboard.tables.Member || []).find((m) => m.member_id === payment.member_id);
+    const member = customMember || (state.dashboard?.tables?.Member || []).find((m) => m.member_id === payment.member_id);
 
     els.receiptBody.innerHTML = `
       <div class="receipt-head">
@@ -2494,6 +2851,8 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     try {
       const session = await authService.login(email, password, els.rememberMe.checked);
       state.session = session;
+      state.dashboard = null;
+      state.memberDashboard = null;
       showToast(`Welcome, ${session.user.name} (${session.user.role})`);
       state.activeMode = "overview";
       state.activeTable = null;
@@ -2508,7 +2867,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
       }
     } finally {
       els.loginSubmitBtn.disabled = false;
-      els.loginSubmitBtn.textContent = "Sign In to Dashboard";
+      els.loginSubmitBtn.textContent = "Login";
     }
   });
 
@@ -2516,6 +2875,7 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
     await authService.logout();
     state.session = null;
     state.dashboard = null;
+    state.memberDashboard = null;
     showToast("Signed out successfully");
     navigate("/");
   });
@@ -2545,6 +2905,26 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
   });
 
   els.dashboardView?.addEventListener("click", async (e) => {
+    if (e.target.closest("#member-self-edit-btn")) {
+      openSelfProfileModal("edit");
+      return;
+    }
+
+    if (e.target.closest("#member-complete-profile-btn")) {
+      openSelfProfileModal("complete");
+      return;
+    }
+
+    const memberReceiptBtn = e.target.closest("[data-member-receipt-id]");
+    if (memberReceiptBtn && state.memberDashboard) {
+      const payId = Number(memberReceiptBtn.dataset.memberReceiptId);
+      const payment = (state.memberDashboard.payments || []).find((p) => p.payment_id === payId);
+      if (payment) {
+        openReceiptModal(payId, state.memberDashboard.member, payment);
+      }
+      return;
+    }
+
     const pillFilterBtn = e.target.closest("[data-pill-filter]");
     if (pillFilterBtn) {
       els.tableFilterSelect.value = pillFilterBtn.dataset.pillFilter;
@@ -2748,6 +3128,32 @@ import { buildCsvContent, escapeHtml, formatColumnTitle, getSportImage } from ".
   els.recordForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     els.recordFormError.classList.add("hidden");
+
+    if (state.modalMode === "self-edit" || state.modalMode === "self-complete") {
+      const selfPayload = {
+        name: document.getElementById("field-name")?.value.trim() || "",
+        age: Number(document.getElementById("field-age")?.value || 0),
+        gender: document.getElementById("field-gender")?.value || "Male",
+        phone: document.getElementById("field-phone")?.value.trim() || "",
+        address: document.getElementById("field-address")?.value.trim() || "",
+      };
+      try {
+        const res =
+          state.modalMode === "self-complete"
+            ? await clubService.completeMyGoogleMemberProfile(selfPayload)
+            : await clubService.updateMyMemberProfile(state.session?.user?.member_id, selfPayload);
+        if (res?.user) {
+          state.session = { ...state.session, user: res.user };
+        }
+        closeModal();
+        await loadDashboard();
+        showToast("Your member profile has been saved.");
+      } catch (err) {
+        els.recordFormError.textContent = err.message;
+        els.recordFormError.classList.remove("hidden");
+      }
+      return;
+    }
 
     const def = state.dashboard.schema[state.activeTable];
     const payload = {};

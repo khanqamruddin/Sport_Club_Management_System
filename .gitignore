@@ -1,8 +1,17 @@
 # Dependencies
 node_modules/
 
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+
 # Build output
 dist/
+staticfiles/
 .vercel/
 
 # Environment files
@@ -18,5 +27,3 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 coverage/
-
-.vercel

@@ -19,10 +19,14 @@ export function getEnvConfig(overrides = {}) {
       ? true
       : String(seedFlag).trim().toLowerCase() === "true";
 
+  const rawGoogleId = String(raw.VITE_GOOGLE_CLIENT_ID || "").trim();
+  const googleClientId = rawGoogleId && rawGoogleId !== "CHANGE_ME" ? rawGoogleId : "";
+
   return Object.freeze({
     apiBaseUrl,
     apiTimeoutMs,
     enableSeedData,
+    googleClientId,
     mode: String(raw.MODE || raw.NODE_ENV || "development"),
   });
 }

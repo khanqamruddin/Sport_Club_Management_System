@@ -21,6 +21,27 @@ export const clubService = {
     return apiClient.get(API_ENDPOINTS.DASHBOARD);
   },
 
+  async getMyMemberDashboard(memberId) {
+    if (API_CONFIG.enableSeedData) {
+      return mockClubService.getMyMemberDashboard(memberId);
+    }
+    return apiClient.get(API_ENDPOINTS.MY_DASHBOARD);
+  },
+
+  async completeMyGoogleMemberProfile(payload) {
+    if (API_CONFIG.enableSeedData) {
+      throw new Error("Not applicable in local demo mode.");
+    }
+    return apiClient.post(API_ENDPOINTS.AUTH.MY_PROFILE, payload);
+  },
+
+  async updateMyMemberProfile(memberId, payload) {
+    if (API_CONFIG.enableSeedData) {
+      return mockClubService.updateMyMemberProfile(memberId, payload);
+    }
+    return apiClient.patch(API_ENDPOINTS.AUTH.MY_PROFILE, payload);
+  },
+
   async createRecord(tableName, payload) {
     if (API_CONFIG.enableSeedData) {
       return mockClubService.createRecord(tableName, payload);

@@ -6,6 +6,7 @@ import {
 } from "../utils/validators.js";
 
 const SEED_STORAGE_KEY = "scms_seed_store_v1";
+const MEMBER_CREDS_KEY = "scms_member_creds_v1";
 
 const DEMO_ADMIN = {
   email: "admin@sportclub.com",
@@ -14,6 +15,53 @@ const DEMO_ADMIN = {
   role: "Administration",
   avatar: "QK",
 };
+
+let memoryMemberCreds = null;
+
+function readMemberCreds() {
+  if (memoryMemberCreds) return memoryMemberCreds;
+  if (hasStorage()) {
+    try {
+      const saved = localStorage.getItem(MEMBER_CREDS_KEY);
+      if (saved) {
+        memoryMemberCreds = JSON.parse(saved);
+        return memoryMemberCreds;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  memoryMemberCreds = {
+    "aarav.sharma@example.com": "member123",
+    "priya.nair@example.com": "member123",
+    "rohan.verma@example.com": "member123",
+    "sara.khan@example.com": "member123",
+    "vikram.patel@example.com": "member123",
+  };
+  writeMemberCreds(memoryMemberCreds);
+  return memoryMemberCreds;
+}
+
+function writeMemberCreds(creds) {
+  memoryMemberCreds = creds;
+  if (hasStorage()) {
+    try {
+      localStorage.setItem(MEMBER_CREDS_KEY, JSON.stringify(creds));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+}
+
+function getInitials(name, fallbackEmail = "MB") {
+  const parts = String(name || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2);
+  if (parts.length) return parts.map((p) => p[0].toUpperCase()).join("");
+  return String(fallbackEmail).slice(0, 2).toUpperCase();
+}
 
 let memoryStore = null;
 
@@ -60,6 +108,8 @@ function writeSeedStore(data) {
 export function resetSeedData() {
   const fresh = createInitialSeedData();
   writeSeedStore(fresh);
+  memoryMemberCreds = null;
+  readMemberCreds();
   return buildMockDashboardPayload();
 }
 
@@ -115,17 +165,249 @@ export const mockClubService = {
     if (!pass) {
       throw new Error("Please enter your password.");
     }
-    if (cleanEmail !== DEMO_ADMIN.email || pass !== DEMO_ADMIN.passCode) {
-      throw new Error("Invalid credentials. Only Administration login is permitted.");
+
+    if (cleanEmail === DEMO_ADMIN.email) {
+      if (pass !== DEMO_ADMIN.passCode) {
+        throw new Error("Invalid credentials. Please check your email and password.");
+      }
+      return {
+        token: `seed-demo-token-${Date.now()}`,
+        user: {
+          email: DEMO_ADMIN.email,
+          name: DEMO_ADMIN.name,
+          role: DEMO_ADMIN.role,
+          is_admin: true,
+          avatar: DEMO_ADMIN.avatar,
+        },
+        isSeedMode: true,
+      };
+    }
+
+    const data = readSeedStore();
+    const member = (data.Member || []).find((m) => String(m.email || "").toLowerCase() === cleanEmail);
+    const creds = readMemberCreds();
+    if (member && creds[cleanEmail] && creds[cleanEmail] === pass) {
+      return {
+        token: `seed-member-token-${member.member_id}-${Date.now()}`,
+        user: {
+          email: member.email,
+          name: member.name,
+          role: "Member",
+          is_admin: false,
+          member_id: member.member_id,
+          profile_complete: true,
+          avatar: getInitials(member.name, cleanEmail),
+        },
+        isSeedMode: true,
+      };
+    }
+
+    throw new Error("Invalid credentials. Please check your email and password.");
+  },
+
+  async signupMember(payload) {
+    const cleanEmail = String(payload?.email || "").trim().toLowerCase();
+    const pass = String(payload?.password || "");
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      throw new Error("Please enter a valid email address.");
+    }
+    if (pass.length < 6) {
+      throw new Error("Password must be at least 6 characters long.");
+    }
+    const data = readSeedStore();
+    if (
+      cleanEmail === DEMO_ADMIN.email ||
+      (data.Staff || []).some((s) => String(s.email || "").toLowerCase() === cleanEmail)
+    ) {
+      throw new Error("Staff/Admin emails cannot register via member sign up.");
+    }
+    const member = (data.Member || []).find((m) => String(m.email || "").toLowerCase() === cleanEmail);
+    if (!member) {
+      throw new Error("Entered email does not exist in the club Member directory. Contact Administration first.");
+    }
+    const creds = readMemberCreds();
+    if (creds[cleanEmail]) {
+      throw new Error("An account with this email is already activated. Please log in instead.");
+    }
+
+    creds[cleanEmail] = pass;
+    writeMemberCreds(creds);
+
+    return {
+      token: `seed-member-token-${member.member_id}-${Date.now()}`,
+      user: {
+        email: member.email,
+        name: member.name,
+        role: "Member",
+        is_admin: false,
+        member_id: member.member_id,
+        profile_complete: true,
+        avatar: getInitials(member.name, cleanEmail),
+      },
+      isSeedMode: true,
+    };
+  },
+
+  async loginMember(email, password) {
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const pass = String(password || "");
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      throw new Error("Please enter a valid email address.");
+    }
+    if (!pass) {
+      throw new Error("Please enter your password.");
+    }
+    if (cleanEmail === DEMO_ADMIN.email) {
+      throw new Error("Please use the Admin Login tab for administration access.");
+    }
+
+    const data = readSeedStore();
+    const member = (data.Member || []).find((m) => String(m.email || "").toLowerCase() === cleanEmail);
+    if (!member) {
+      throw new Error("No member account found for this email. Please Sign Up first.");
+    }
+
+    const creds = readMemberCreds();
+    const expectedPass = creds[cleanEmail];
+    if (!expectedPass || expectedPass !== pass) {
+      throw new Error("Invalid member email or password.");
     }
 
     return {
-      token: `seed-demo-token-${Date.now()}`,
+      token: `seed-member-token-${member.member_id}-${Date.now()}`,
       user: {
-        email: DEMO_ADMIN.email,
-        name: DEMO_ADMIN.name,
-        role: DEMO_ADMIN.role,
-        avatar: DEMO_ADMIN.avatar,
+        email: member.email,
+        name: member.name,
+        role: "Member",
+        is_admin: false,
+        member_id: member.member_id,
+        profile_complete: true,
+        avatar: getInitials(member.name, cleanEmail),
+      },
+      isSeedMode: true,
+    };
+  },
+
+  async getMyMemberDashboard(memberId) {
+    const id = Number(memberId);
+    const data = readSeedStore();
+    const member = (data.Member || []).find((m) => m.member_id === id);
+    if (!member) {
+      throw new Error("Member profile not found.");
+    }
+
+    const planById = new Map((data.Membership || []).map((p) => [p.membership_id, p]));
+    const sportById = new Map((data.Sport || []).map((s) => [s.sport_id, s]));
+    const coachById = new Map((data.Coach || []).map((c) => [c.coach_id, c]));
+    const facilityById = new Map((data.Facility || []).map((f) => [f.facility_id, f]));
+    const sessionById = new Map((data.Training_Session || []).map((s) => [s.session_id, s]));
+    const tourneyById = new Map((data.Tournament || []).map((t) => [t.tournament_id, t]));
+
+    const subs = (data.Member_Membership || [])
+      .filter((s) => s.member_id === id)
+      .map((s) => {
+        const plan = planById.get(s.membership_id);
+        return {
+          ...s,
+          plan_name: plan?.plan_name || `Plan #${s.membership_id}`,
+          duration: plan?.duration || 30,
+        };
+      });
+
+    const payments = (data.Payment || []).filter((p) => p.member_id === id);
+    const enrollments = (data.Session_Enrollment || [])
+      .filter((e) => e.member_id === id)
+      .map((e) => {
+        const sess = sessionById.get(e.session_id);
+        return {
+          ...e,
+          sport_name: sportById.get(sess?.sport_id)?.sport_name || "Athletics",
+          coach_name: coachById.get(sess?.coach_id)?.name || "Club Coach",
+          facility_name: facilityById.get(sess?.facility_id)?.facility_name || "Club Arena",
+          session_date: sess?.session_date || "",
+          session_time: sess?.session_time || "",
+        };
+      });
+
+    const attendance = (data.Attendance || [])
+      .filter((a) => a.member_id === id)
+      .map((a) => {
+        const sess = sessionById.get(a.session_id);
+        return {
+          ...a,
+          sport_name: sportById.get(sess?.sport_id)?.sport_name || "Athletics",
+          facility_name: facilityById.get(sess?.facility_id)?.facility_name || "Club Arena",
+        };
+      });
+
+    const tournamentRegistrations = (data.Tournament_Registration || [])
+      .filter((tr) => tr.member_id === id)
+      .map((tr) => {
+        const t = tourneyById.get(tr.tournament_id);
+        return {
+          ...tr,
+          tournament_name: t?.tournament_name || `Tournament #${tr.tournament_id}`,
+          sport_name: sportById.get(t?.sport_id)?.sport_name || "Athletics",
+          venue: t?.venue || "",
+          start_date: t?.start_date || "",
+          end_date: t?.end_date || "",
+        };
+      });
+
+    const totalPaid = payments
+      .filter((p) => p.payment_status === "Paid")
+      .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+
+    return {
+      profile_complete: true,
+      member: { ...member },
+      summary: {
+        activePlans: subs.filter((s) => s.status === "Active").length,
+        totalPaid,
+        pendingPayments: payments.filter((p) => p.payment_status === "Pending").length,
+        sessionsEnrolled: enrollments.length,
+        attendancePresent: attendance.filter((a) => a.status === "Present").length,
+        attendanceTotal: attendance.length,
+        tournamentsJoined: tournamentRegistrations.length,
+      },
+      memberships: subs,
+      payments,
+      enrollments,
+      attendance,
+      tournamentRegistrations,
+      isSeedMode: true,
+    };
+  },
+
+  async updateMyMemberProfile(memberId, body) {
+    const id = Number(memberId);
+    const data = readSeedStore();
+    const idx = (data.Member || []).findIndex((m) => m.member_id === id);
+    if (idx === -1) throw new Error("Member profile not found.");
+    const current = data.Member[idx];
+    const updated = validateAndNormalizeRow(
+      "Member",
+      {
+        ...current,
+        ...body,
+        email: current.email,
+      },
+      data,
+      TABLE_SCHEMA,
+      id
+    );
+    data.Member[idx] = { member_id: id, ...updated };
+    writeSeedStore(data);
+    return {
+      member: data.Member[idx],
+      user: {
+        email: data.Member[idx].email,
+        name: data.Member[idx].name,
+        role: "Member",
+        is_admin: false,
+        member_id: id,
+        profile_complete: true,
+        avatar: getInitials(data.Member[idx].name, data.Member[idx].email),
       },
       isSeedMode: true,
     };

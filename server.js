@@ -249,7 +249,7 @@ async function handleApi(req, res, pathname) {
     return;
   }
 
-  if (req.method === "POST" && pathname === "/api/logout") {
+  if (req.method === "POST" && (pathname === "/api/logout" || pathname === "/api/auth/logout" || pathname === "/api/auth/logout/")) {
     const token = getAuthToken(req);
     if (token) activeTokens.delete(token);
     sendJson(res, 200, { ok: true });

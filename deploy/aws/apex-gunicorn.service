@@ -1,0 +1,24 @@
+# systemd service for Apex Athletics Django + Gunicorn backend
+# Install at: /etc/systemd/system/apex-gunicorn.service
+
+[Unit]
+Description=Apex Athletics Gunicorn Daemon
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/apex-athletics/backend
+EnvironmentFile=/var/www/apex-athletics/.env
+ExecStart=/var/www/apex-athletics/.venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:8000 \
+    --timeout 60 \
+    --access-logfile - \
+    --error-logfile - \
+    scms_backend.wsgi:application
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

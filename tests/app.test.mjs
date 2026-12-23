@@ -21,8 +21,15 @@ test("env configuration parses seed toggle and base URL cleanly", () => {
   const modeB = getEnvConfig({
     VITE_API_BASE_URL: "http://localhost:8000/api",
     VITE_ENABLE_SEED_DATA: "false",
+    VITE_GOOGLE_CLIENT_ID: "CHANGE_ME",
   });
   assert.equal(modeB.enableSeedData, false);
+  assert.equal(modeB.googleClientId, "");
+
+  const modeC = getEnvConfig({
+    VITE_GOOGLE_CLIENT_ID: "demo-123.apps.googleusercontent.com",
+  });
+  assert.equal(modeC.googleClientId, "demo-123.apps.googleusercontent.com");
   assert.equal(buildApiUrl(API_ENDPOINTS.DASHBOARD, modeB.apiBaseUrl), "http://localhost:8000/api/dashboard");
   assert.equal(
     buildApiUrl(API_ENDPOINTS.RECORD("Training_Session", 12), modeB.apiBaseUrl),
@@ -159,4 +166,108 @@ test("DOM utility helpers escape XSS and format CSV safely", () => {
   assert.equal(getSportImage("Unknown"), "/images/club-hero.jpg");
   const csv = buildCsvContent(["id", "name"], [{ id: 1, name: 'Aarav "Ace"' }]);
   assert.equal(csv, 'id,name\n"1","Aarav ""Ace"""');
+});
+
+test("mockClubService unified login & isolated single-member portal", async () => {
+  resetSeedData();
+
+  // Unified login resolves Member #1 Aarav Sharma -> isolated member role
+  const memberAuth = await mockClubService.login("aarav.sharma@example.com", "member123");
+  assert.equal(memberAuth.user.is_admin, false);
+  assert.equal(memberAuth.user.member_id, 1);
+
+  // Unified login also resolves Admin -> admin role
+  const adminAuth = await mockClubService.login("admin@sportclub.com", "admin7979");
+  assert.equal(adminAuth.user.is_admin, true);
+
+  const aaravPortal = await mockClubService.getMyMemberDashboard(1);
+  assert.equal(aaravPortal.member.member_id, 1);
+  assert.equal(aaravPortal.member.name, "Aarav Sharma");
+  assert.ok(aaravPortal.payments.every((p) => p.member_id === 1));
+  assert.ok(aaravPortal.memberships.every((s) => s.member_id === 1));
+  assert.ok(aaravPortal.enrollments.every((e) => e.member_id === 1));
+  assert.ok(aaravPortal.attendance.every((a) => a.member_id === 1));
+  assert.ok(aaravPortal.tournamentRegistrations.every((r) => r.member_id === 1));
+
+  // Unregistered email cannot sign up without existing Member record
+  await assert.rejects(
+    () =>
+      mockClubService.signupMember({
+        email: "outsider@example.com",
+        password: "MyPassword99",
+      }),
+    /does not exist/
+  );
+
+  // Admin creates Member first, then Member activates login & duplicate activation is blocked
+  const createdMember = await mockClubService.createRecord("Member", {
+    name: "Kiran Nair",
+    age: 25,
+    gender: "Female",
+    phone: "9911223344",
+    email: "kiran.nair@example.com",
+    address: "18 MG Road, Kochi",
+  });
+  const signedUp = await mockClubService.signupMember({
+    email: "kiran.nair@example.com",
+    password: "MyPassword99",
+  });
+  assert.equal(signedUp.user.is_admin, false);
+  assert.equal(signedUp.user.member_id, createdMember.record.member_id);
+
+  await assert.rejects(
+    () =>
+      mockClubService.signupMember({
+        email: "kiran.nair@example.com",
+        password: "MyPassword99",
+      }),
+    /already activated/
+  );
+
+  // Admin email cannot log in on member portal
+  await assert.rejects(
+    () => mockClubService.loginMember("admin@sportclub.com", "admin7979"),
+    /Admin Login/
+  );
+
+  resetSeedData();
+});
+
+test("apiClient supports single-flight token refresh and credentials: include", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  let capturedCreds = null;
+
+  configureApiClient({
+    getToken: () => (calls === 0 ? "expired-access" : "fresh-access"),
+    onRefreshToken: async () => "fresh-access",
+    onUnauthorized: () => {
+      throw new Error("Should not trigger unauthorized when refresh succeeds");
+    },
+  });
+
+  try {
+    globalThis.fetch = async (_url, init) => {
+      calls++;
+      capturedCreds = init.credentials;
+      if (calls === 1) {
+        return new Response(JSON.stringify({ detail: "Token expired" }), {
+          status: 401,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return new Response(JSON.stringify({ ok: true, auth: init.headers.Authorization }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    };
+
+    const res = await apiClient.get(API_ENDPOINTS.AUTH.ME);
+    assert.equal(res.ok, true);
+    assert.equal(res.auth, "Bearer fresh-access");
+    assert.equal(capturedCreds, "include");
+    assert.equal(calls, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
